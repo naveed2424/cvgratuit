@@ -1,16 +1,18 @@
 import React from 'react';
 import { ResumeData } from '../../../types/resume';
+import { useLanguage } from '../../../i18n/LanguageContext';
 
 interface TemplateProps {
   data: ResumeData;
 }
 
 export const MinimalistClean: React.FC<TemplateProps> = ({ data }) => {
+  const { cv, isRtl } = useLanguage();
   const { personalInfo, experiences, education, skills, softSkills, languages, interests, style } = data;
   const primaryColor = style.primaryColor || '#0f172a';
 
   return (
-    <div className={`a4-sheet bg-white text-slate-800 ${style.fontFamily === 'serif' ? 'font-serif-cv' : style.fontFamily === 'display' ? 'font-display-cv' : style.fontFamily === 'mono' ? 'font-mono-cv' : 'font-sans-cv'} p-10 flex flex-col justify-between min-h-[297mm] shadow-lg print:shadow-none print:w-full`}>
+    <div dir={isRtl ? 'rtl' : 'ltr'} className={`a4-sheet bg-white text-slate-800 ${style.fontFamily === 'serif' ? 'font-serif-cv' : style.fontFamily === 'display' ? 'font-display-cv' : style.fontFamily === 'mono' ? 'font-mono-cv' : 'font-sans-cv'} p-10 flex flex-col justify-between min-h-[297mm] shadow-lg print:shadow-none print:w-full`}>
       <div>
         {/* En-tête minimaliste */}
         <header className="border-b-2 border-slate-900 pb-5 mb-6 flex justify-between items-start">
@@ -54,7 +56,7 @@ export const MinimalistClean: React.FC<TemplateProps> = ({ data }) => {
             {experiences && experiences.length > 0 && (
               <section>
                 <h2 className="text-xs font-bold tracking-widest uppercase text-slate-900 border-b border-slate-200 pb-1 mb-4">
-                  Expérience Professionnelle
+                  {cv.experience}
                 </h2>
                 <div className="space-y-4">
                   {experiences.map((exp) => (
@@ -62,7 +64,7 @@ export const MinimalistClean: React.FC<TemplateProps> = ({ data }) => {
                       <div className="flex justify-between items-baseline">
                         <span className="text-xs font-bold text-slate-900">{exp.role}</span>
                         <span className="text-[11px] text-slate-500 font-mono">
-                          {exp.startDate} – {exp.current ? 'Présent' : exp.endDate}
+                          {exp.startDate} – {exp.current ? cv.present : exp.endDate}
                         </span>
                       </div>
                       <div className="text-[11px] font-medium text-slate-600 mb-1">
@@ -89,7 +91,7 @@ export const MinimalistClean: React.FC<TemplateProps> = ({ data }) => {
             {education && education.length > 0 && (
               <section>
                 <h2 className="text-xs font-bold tracking-widest uppercase text-slate-900 border-b border-slate-200 pb-1 mb-4">
-                  Formation & Diplômes
+                  {cv.education}
                 </h2>
                 <div className="space-y-3">
                   {education.map((edu) => (
@@ -116,7 +118,7 @@ export const MinimalistClean: React.FC<TemplateProps> = ({ data }) => {
             {skills && skills.length > 0 && (
               <section>
                 <h2 className="text-xs font-bold tracking-widest uppercase text-slate-900 border-b border-slate-200 pb-1 mb-3">
-                  Compétences
+                  {cv.skills}
                 </h2>
                 <ul className="space-y-1 text-xs text-slate-700">
                   {skills.map((s, idx) => (
@@ -132,7 +134,7 @@ export const MinimalistClean: React.FC<TemplateProps> = ({ data }) => {
             {softSkills && softSkills.length > 0 && (
               <section>
                 <h2 className="text-xs font-bold tracking-widest uppercase text-slate-900 border-b border-slate-200 pb-1 mb-3">
-                  Atouts
+                  {cv.strengths}
                 </h2>
                 <ul className="space-y-1 text-xs text-slate-600">
                   {softSkills.map((s, idx) => (
@@ -148,7 +150,7 @@ export const MinimalistClean: React.FC<TemplateProps> = ({ data }) => {
             {languages && languages.length > 0 && (
               <section>
                 <h2 className="text-xs font-bold tracking-widest uppercase text-slate-900 border-b border-slate-200 pb-1 mb-3">
-                  Langues
+                  {cv.languages}
                 </h2>
                 <ul className="space-y-1.5 text-xs text-slate-700">
                   {languages.map((l, idx) => (
@@ -164,7 +166,7 @@ export const MinimalistClean: React.FC<TemplateProps> = ({ data }) => {
             {interests && interests.length > 0 && (
               <section>
                 <h2 className="text-xs font-bold tracking-widest uppercase text-slate-900 border-b border-slate-200 pb-1 mb-2">
-                  Loisirs
+                  {cv.hobbies}
                 </h2>
                 <p className="text-[11px] leading-relaxed text-slate-600">
                   {interests.join(', ')}

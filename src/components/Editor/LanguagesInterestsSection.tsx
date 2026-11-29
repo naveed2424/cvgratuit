@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { LanguageItem } from '../../types/resume';
 import { Languages, Activity, Plus, Trash2, X } from 'lucide-react';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 interface Props {
   languages: LanguageItem[];
@@ -9,27 +10,21 @@ interface Props {
   onChangeInterests: (interests: string[]) => void;
 }
 
-const CEFR_LEVELS = [
-  'Langue maternelle',
-  'Bilingue (C2)',
-  'Courant professionnel (C1)',
-  'Intermédiaire supérieur (B2)',
-  'Intermédiaire (B1)',
-  'Élémentaire / Notions (A2)'
-];
-
 export const LanguagesInterestsSection: React.FC<Props> = ({
   languages,
   interests,
   onChangeLanguages,
   onChangeInterests,
 }) => {
+  const { ui } = useLanguage();
+  const ls = ui.editor.languagesSection;
+  const cefrLevels = ui.editor.skills.cefrLevels;
   const [interestInput, setInterestInput] = useState('');
 
   const handleAddLanguage = () => {
     onChangeLanguages([
       ...languages,
-      { id: `lang-${Date.now()}`, language: 'Espagnol', level: 'Intermédiaire (B1)' }
+      { id: `lang-${Date.now()}`, language: 'English', level: cefrLevels[3] || cefrLevels[0] }
     ]);
   };
 
@@ -60,15 +55,15 @@ export const LanguagesInterestsSection: React.FC<Props> = ({
         <div className="flex items-center justify-between">
           <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
             <Languages className="w-5 h-5 text-blue-600" />
-            <span>Langues vivantes (Standard CECRL)</span>
+            <span>{ls.heading}</span>
           </h2>
           <button
             type="button"
             onClick={handleAddLanguage}
-            className="inline-flex items-center gap-1 px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition"
+            className="inline-flex items-center gap-1 px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
-            <span>Ajouter une langue</span>
+            <span>{ls.addBtn}</span>
           </button>
         </div>
 
@@ -79,7 +74,7 @@ export const LanguagesInterestsSection: React.FC<Props> = ({
                 type="text"
                 value={l.language}
                 onChange={(e) => handleUpdateLanguage(l.id, { language: e.target.value })}
-                placeholder="Ex : Anglais, Espagnol..."
+                placeholder={ls.langPlaceholder}
                 className="w-1/2 text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
               />
               <select
@@ -87,15 +82,17 @@ export const LanguagesInterestsSection: React.FC<Props> = ({
                 onChange={(e) => handleUpdateLanguage(l.id, { level: e.target.value })}
                 className="w-1/2 text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white"
               >
-                {CEFR_LEVELS.map((lvl, idx) => (
+                {!cefrLevels.includes(l.level) && l.level && (
+                  <option value={l.level}>{l.level}</option>
+                )}
+                {cefrLevels.map((lvl, idx) => (
                   <option key={idx} value={lvl}>{lvl}</option>
                 ))}
               </select>
               <button
                 type="button"
                 onClick={() => handleDeleteLanguage(l.id)}
-                className="p-1.5 text-slate-400 hover:text-red-500 transition"
-                title="Supprimer"
+                className="p-1.5 text-slate-400 hover:text-red-500 transition cursor-pointer"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -108,10 +105,10 @@ export const LanguagesInterestsSection: React.FC<Props> = ({
       <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-3 shadow-2xs">
         <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
           <Activity className="w-5 h-5 text-indigo-600" />
-          <span>Centres d'intérêt & Loisirs</span>
+          <span>{ls.interestsHeading}</span>
         </h2>
         <p className="text-xs text-slate-500">
-          Les loisirs permettent d'engager la conversation lors de l'entretien et révèlent vos traits de personnalité.
+          {ls.interestsDesc}
         </p>
 
         <div className="flex gap-2">
@@ -120,16 +117,16 @@ export const LanguagesInterestsSection: React.FC<Props> = ({
             value={interestInput}
             onChange={(e) => setInterestInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddInterest())}
-            placeholder="Ex : Photographie argentique, Semi-marathon, Bénévolat..."
+            placeholder={ls.interestsPlaceholder}
             className="flex-1 text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
           />
           <button
             type="button"
             onClick={handleAddInterest}
-            className="inline-flex items-center gap-1 px-3 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg transition"
+            className="inline-flex items-center gap-1 px-3 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg transition cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
-            <span>Ajouter</span>
+            <span>{ui.editor.skills.addBtn}</span>
           </button>
         </div>
 
@@ -150,7 +147,7 @@ export const LanguagesInterestsSection: React.FC<Props> = ({
             </span>
           ))}
           {interests.length === 0 && (
-            <p className="text-xs text-slate-400 italic">Aucun loisir renseigné.</p>
+            <p className="text-xs text-slate-400 italic">{ls.noInterests}</p>
           )}
         </div>
       </div>

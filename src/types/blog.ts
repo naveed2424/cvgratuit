@@ -79,6 +79,21 @@ export interface ScheduledDailyTopic {
   targetAudience: string;
 }
 
+export interface BacklinkDistributionChannel {
+  platform: string;
+  anchorText: string;
+  targetUrl: string;
+  strategyTip: string;
+  readyPost: string;
+}
+
+export interface BacklinkKit {
+  primaryTargetUrl: string;
+  recommendedAnchors: string[];
+  embeddableCitationHtml: string;
+  distributionChannels: BacklinkDistributionChannel[];
+}
+
 export interface BlogPost {
   id: string;
   slug: string;
@@ -90,6 +105,7 @@ export interface BlogPost {
     name: string;
     role: string;
     avatar: string;
+    credentials?: string;
   };
   publishDate: string;
   lastUpdated: string;
@@ -104,6 +120,8 @@ export interface BlogPost {
   views: number;
   likes: number;
   socialSnippets?: SocialPostSnippets;
+  llmDirectAnswer?: string;
+  backlinkKit?: BacklinkKit;
   
   // SEO prompt structured content
   intro: {
@@ -113,7 +131,7 @@ export interface BlogPost {
   };
   featuredImage: ArticleImage;
   keyTakeaways: string[];
-  sections: ArticleSection[]; // contains the 4 in-content images distributed
+  sections: ArticleSection[]; // in-content images distributed across sections
   faqs: ArticleFaq[];
   internalLinks: InternalLinkSuggestion[];
   externalSources: ExternalSource[];

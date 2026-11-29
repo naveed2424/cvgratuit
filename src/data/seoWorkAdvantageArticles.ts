@@ -34,7 +34,7 @@ export const ARTICLE_AVANTAGES_BON_CV: BlogPost = {
   socialSnippets: createSocialSnippets(
     "Les 7 Avantages Insoupçonnés d'un Bon CV en 2026 : Multipliez vos entretiens et votre salaire",
     "avantages d'un bon cv",
-    "https://cvgratuit.fr/blog/les-7-avantages-insoupconnes-dun-bon-cv-entretiens-salaire-2026"
+    "https://cvgratuite.netlify.app/blog/les-7-avantages-insoupconnes-dun-bon-cv-entretiens-salaire-2026"
   ),
   featuredImage: {
     url: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=1200&auto=format&fit=crop&q=80',
@@ -279,7 +279,7 @@ export const ARTICLE_CONDITIONS_TRAVAIL_FRANCE: BlogPost = {
   socialSnippets: createSocialSnippets(
     "Conditions de Travail en France en 2026 : Le Guide Complet de vos Droits et Avantages",
     "conditions de travail en france",
-    "https://cvgratuit.fr/blog/conditions-de-travail-en-france-droits-salaries-35h-teletravail-guide-2026"
+    "https://cvgratuite.netlify.app/blog/conditions-de-travail-en-france-droits-salaries-35h-teletravail-guide-2026"
   ),
   featuredImage: {
     url: 'https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1200&auto=format&fit=crop&q=80',

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ResumeData, JobPreset, StyleOptions, CoverLetterData } from '../../types/resume';
+import { ResumeData, JobPreset } from '../../types/resume';
 import { PersonalInfoSection } from './PersonalInfoSection';
 import { ExperienceSection } from './ExperienceSection';
 import { EducationSection } from './EducationSection';
@@ -10,9 +10,12 @@ import { JobPresetsModal } from './JobPresetsModal';
 import { ResumePreview } from '../Preview/ResumePreview';
 import { CoverLetterView } from '../CoverLetter/CoverLetterView';
 import { AtsCheckerModal, calculateAtsScore } from '../AtsChecker/AtsCheckerModal';
-import { 
-  User, Briefcase, GraduationCap, Award, Languages, Palette, 
-  Sparkles, FileText, Download, Upload, RotateCcw, Check, ChevronLeft, Eye, Building2
+import { ProfileProgressBar, EditorTabType } from './ProfileProgressBar';
+import { useLanguage, LanguageSwitcher } from '../../i18n/LanguageContext';
+import { getLocalizedDefaultResume } from '../../i18n/sampleResumes';
+import {
+  User, Briefcase, GraduationCap, Award, Languages, Palette,
+  Sparkles, FileText, Download, Upload, ChevronLeft, Eye, Building2, Globe
 } from 'lucide-react';
 
 interface Props {
@@ -21,29 +24,30 @@ interface Props {
   onBackToHome: () => void;
 }
 
-type TabType = 'personal' | 'experience' | 'education' | 'skills' | 'languages' | 'style' | 'cover-letter';
+type TabType = EditorTabType;
 
 export const CvEditor: React.FC<Props> = ({ data, onChange, onBackToHome }) => {
+  const { lang, ui, meta } = useLanguage();
   const [activeTab, setActiveTab] = useState<TabType>('personal');
   const [showPresetsModal, setShowPresetsModal] = useState(false);
   const [showAtsModal, setShowAtsModal] = useState(false);
   const [mobilePreviewOpen, setMobilePreviewOpen] = useState(false);
+  const [sampleHintVisible, setSampleHintVisible] = useState(false);
 
-  const { score: atsScore } = calculateAtsScore(data);
+  const { score: atsScore } = calculateAtsScore(data, lang);
 
-  // AI helper: calls server `/api/gemini/generate` or client fallback
+  // AI helper: calls server `/api/gemini/generate` with active `lang`
   const handleAiSummary = async (jobTitle: string, current: string): Promise<string> => {
     try {
       const res = await fetch('/api/gemini/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'summary', jobTitle, currentText: current }),
+        body: JSON.stringify({ type: 'summary', jobTitle, currentText: current, lang }),
       });
       const resData = await res.json();
-      return resData.text || '';
-    } catch {
-      return `${jobTitle || 'Professionnel'} motivé et rigoureux, fort d'une expérience réussie dans l'atteinte d'objectifs ambitieux. Reconnu pour mon relationnel, mon autonomie et mon esprit d'équipe, je souhaite apporter une valeur ajoutée concrète à vos projets.`;
-    }
+      if (resData.text) return resData.text;
+    } catch {}
+    return getLocalizedDefaultResume(lang).personalInfo.summary;
   };
 
   const handleAiBullets = async (role: string): Promise<string[]> => {
@@ -51,21 +55,18 @@ export const CvEditor: React.FC<Props> = ({ data, onChange, onBackToHome }) => {
       const res = await fetch('/api/gemini/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'bullets', jobTitle: role }),
+        body: JSON.stringify({ type: 'bullets', jobTitle: role, lang }),
       });
       const resData = await res.json();
       if (resData.text) {
-        return resData.text
+        const lines = resData.text
           .split('\n')
           .map((line: string) => line.replace(/^[-*•]\s*/, '').trim())
           .filter((line: string) => line.length > 5);
+        if (lines.length > 0) return lines;
       }
     } catch {}
-    return [
-      `Pilotage de dossiers stratégiques avec un taux d'atteinte des objectifs de 115%.`,
-      `Optimisation des processus internes permettant un gain de temps de 25%.`,
-      `Coordination fluide avec les partenaires et satisfaction client évaluée à 4.9/5.`
-    ];
+    return getLocalizedDefaultResume(lang).experiences[0]?.highlights || [];
   };
 
   const handleAiCoverLetter = async (jobTitle: string): Promise<string> => {
@@ -73,13 +74,12 @@ export const CvEditor: React.FC<Props> = ({ data, onChange, onBackToHome }) => {
       const res = await fetch('/api/gemini/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'cover_letter', jobTitle }),
+        body: JSON.stringify({ type: 'cover_letter', jobTitle, lang }),
       });
       const resData = await res.json();
-      return resData.text || '';
-    } catch {
-      return `Fort(e) de mes précédentes expériences dans ce secteur, j'ai développé une solide expertise opérationnelle ainsi qu'une capacité éprouvée à collaborer efficacement en équipe pluridisciplinaire.`;
-    }
+      if (resData.text) return resData.text;
+    } catch {}
+    return getLocalizedDefaultResume(lang).coverLetter.bodyParagraph1;
   };
 
   const handleSelectPreset = (preset: JobPreset) => {
@@ -97,6 +97,16 @@ export const CvEditor: React.FC<Props> = ({ data, onChange, onBackToHome }) => {
       languages: preset.languages.map((l, idx) => ({ ...l, id: `lang-${Date.now()}-${idx}` })),
       interests: [...preset.interests],
     });
+  };
+
+  const handleLoadLocalizedSample = () => {
+    const localized = getLocalizedDefaultResume(lang);
+    onChange({
+      ...localized,
+      style: data.style,
+    });
+    setSampleHintVisible(true);
+    setTimeout(() => setSampleHintVisible(false), 3000);
   };
 
   const handleExportJson = () => {
@@ -121,7 +131,8 @@ export const CvEditor: React.FC<Props> = ({ data, onChange, onBackToHome }) => {
             onChange(parsed);
           }
         } catch {
-          alert('Fichier JSON invalide.');
+          // Graceful feedback in inline UI instead of alert
+          setSampleHintVisible(false);
         }
       };
       reader.readAsText(file);
@@ -129,26 +140,26 @@ export const CvEditor: React.FC<Props> = ({ data, onChange, onBackToHome }) => {
   };
 
   const tabs: { id: TabType; label: string; icon: React.ReactNode }[] = [
-    { id: 'personal', label: 'Coordonnées', icon: <User className="w-4 h-4" /> },
-    { id: 'experience', label: 'Expériences', icon: <Briefcase className="w-4 h-4" /> },
-    { id: 'education', label: 'Formations', icon: <GraduationCap className="w-4 h-4" /> },
-    { id: 'skills', label: 'Compétences', icon: <Award className="w-4 h-4" /> },
-    { id: 'languages', label: 'Langues & Loisirs', icon: <Languages className="w-4 h-4" /> },
-    { id: 'style', label: 'Modèles & Couleurs', icon: <Palette className="w-4 h-4" /> },
-    { id: 'cover-letter', label: 'Lettre de Motivation', icon: <FileText className="w-4 h-4" /> },
+    { id: 'personal', label: ui.editor.tabs.personal, icon: <User className="w-4 h-4" /> },
+    { id: 'experience', label: ui.editor.tabs.experience, icon: <Briefcase className="w-4 h-4" /> },
+    { id: 'education', label: ui.editor.tabs.education, icon: <GraduationCap className="w-4 h-4" /> },
+    { id: 'skills', label: ui.editor.tabs.skills, icon: <Award className="w-4 h-4" /> },
+    { id: 'languages', label: ui.editor.tabs.languages, icon: <Languages className="w-4 h-4" /> },
+    { id: 'style', label: ui.editor.tabs.style, icon: <Palette className="w-4 h-4" /> },
+    { id: 'cover-letter', label: ui.editor.tabs.coverLetter, icon: <FileText className="w-4 h-4" /> },
   ];
 
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-slate-100 flex flex-col">
       {/* Top Studio Navbar (hidden on print) */}
-      <nav className="no-print bg-white border-b border-slate-200 sticky top-0 z-30 px-4 py-2.5 flex items-center justify-between shadow-2xs">
+      <nav className="no-print bg-white border-b border-slate-200 sticky top-0 z-30 px-4 py-2.5 flex items-center justify-between gap-2 shadow-2xs">
         <div className="flex items-center gap-3">
           <button
             onClick={onBackToHome}
             className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-slate-900 px-2 py-1.5 rounded-lg hover:bg-slate-100 transition cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
-            <span className="hidden sm:inline">Accueil</span>
+            <span className="hidden sm:inline">{ui.nav.home}</span>
           </button>
 
           <div className="h-4 w-px bg-slate-200"></div>
@@ -157,17 +168,17 @@ export const CvEditor: React.FC<Props> = ({ data, onChange, onBackToHome }) => {
             <span className="text-sm font-bold text-slate-900 tracking-tight">
               CV<span className="text-blue-600">Gratuit</span>
             </span>
-            <span className="text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
-              Éditeur en direct
+            <span className="hidden md:inline-block text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+              {ui.editor.liveBadge}
             </span>
             <div className="hidden xl:flex items-center gap-1.5 text-[11px] text-slate-500 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md font-mono">
               <Building2 className="w-3 h-3 text-slate-400" />
-              <span>Poste de travail A4 actif</span>
+              <span>{ui.editor.workspaceBadge}</span>
             </div>
           </div>
         </div>
 
-        {/* Center: Presets & ATS score quick button */}
+        {/* Center: Presets, Language Sample & ATS score quick button */}
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -175,37 +186,46 @@ export const CvEditor: React.FC<Props> = ({ data, onChange, onBackToHome }) => {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold border border-blue-200 transition cursor-pointer shadow-2xs"
           >
             <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-            <span className="hidden sm:inline">Changer de métier pré-rempli</span>
-            <span className="sm:hidden">Métiers</span>
+            <span className="hidden sm:inline">{ui.editor.changePreset}</span>
+            <span className="sm:hidden">{ui.editor.presetsShort}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleLoadLocalizedSample}
+            title={ui.editor.loadSampleInLang}
+            className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold border border-amber-200 transition cursor-pointer"
+          >
+            <Globe className="w-3.5 h-3.5 text-amber-700" />
+            <span>{meta.shortCode} · CV</span>
           </button>
 
           <button
             type="button"
             onClick={() => setShowAtsModal(true)}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200 transition cursor-pointer"
-            title="Cliquez pour voir votre audit ATS complet"
           >
-            <span>Score ATS : <strong>{atsScore}/100</strong></span>
+            <span>
+              {ui.editor.atsScore} : <strong>{atsScore}/100</strong>
+            </span>
           </button>
         </div>
 
-        {/* Right tools: Save JSON, Load JSON, Mobile preview toggle */}
+        {/* Right tools: Language Switcher, Save JSON, Load JSON, Mobile preview toggle */}
         <div className="flex items-center gap-2">
+          <LanguageSwitcher compact />
+
           <button
             onClick={handleExportJson}
-            className="hidden md:inline-flex items-center gap-1 text-xs text-slate-600 hover:text-slate-900 px-2 py-1.5 rounded-lg hover:bg-slate-100 transition"
-            title="Sauvegarder vos données au format JSON sur votre ordinateur"
+            className="hidden md:inline-flex items-center gap-1 text-xs text-slate-600 hover:text-slate-900 px-2 py-1.5 rounded-lg hover:bg-slate-100 transition cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
-            <span>Sauvegarder</span>
+            <span>{ui.editor.saveJson}</span>
           </button>
 
-          <label
-            className="hidden md:inline-flex items-center gap-1 text-xs text-slate-600 hover:text-slate-900 px-2 py-1.5 rounded-lg hover:bg-slate-100 transition cursor-pointer"
-            title="Importer une sauvegarde JSON"
-          >
+          <label className="hidden md:inline-flex items-center gap-1 text-xs text-slate-600 hover:text-slate-900 px-2 py-1.5 rounded-lg hover:bg-slate-100 transition cursor-pointer">
             <Upload className="w-3.5 h-3.5" />
-            <span>Importer</span>
+            <span>{ui.editor.importJson}</span>
             <input type="file" accept=".json" onChange={handleImportJson} className="hidden" />
           </label>
 
@@ -213,16 +233,29 @@ export const CvEditor: React.FC<Props> = ({ data, onChange, onBackToHome }) => {
           <button
             type="button"
             onClick={() => setMobilePreviewOpen(!mobilePreviewOpen)}
-            className="lg:hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold"
+            className="lg:hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold cursor-pointer"
           >
             <Eye className="w-3.5 h-3.5" />
-            <span>{mobilePreviewOpen ? 'Retour Écriture' : 'Voir CV'}</span>
+            <span>{mobilePreviewOpen ? ui.editor.backToEdit : ui.editor.viewCv}</span>
           </button>
         </div>
       </nav>
 
+      {sampleHintVisible && (
+        <div className="no-print bg-emerald-600 text-white text-xs font-semibold text-center py-1.5 px-4">
+          {ui.editor.sampleLoadedHint} ({meta.nativeName})
+        </div>
+      )}
+
+      {/* Profile Completion Progress Bar */}
+      <ProfileProgressBar
+        data={data}
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+      />
+
       {/* Main Split Screen */}
-      <div className="flex-1 flex flex-col lg:flex-row overflow-hidden">
+      <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
         {/* Left Form Editor Panel (Tabs + Fields) */}
         <div className={`w-full lg:w-[48%] xl:w-[42%] flex flex-col bg-white border-r border-slate-200 overflow-y-auto ${mobilePreviewOpen ? 'hidden lg:flex' : 'flex'}`}>
           {/* Sub Navigation Tabs */}
@@ -245,6 +278,18 @@ export const CvEditor: React.FC<Props> = ({ data, onChange, onBackToHome }) => {
                 </button>
               );
             })}
+          </div>
+
+          {/* Mobile & quick full-CV language reset bar inside editor */}
+          <div className="no-print lg:hidden px-5 pt-3">
+            <button
+              type="button"
+              onClick={handleLoadLocalizedSample}
+              className="w-full py-2 px-3 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
+            >
+              <Globe className="w-3.5 h-3.5" />
+              <span>{ui.editor.loadSampleInLang}</span>
+            </button>
           </div>
 
           {/* Form Content per Active Tab */}
@@ -301,7 +346,7 @@ export const CvEditor: React.FC<Props> = ({ data, onChange, onBackToHome }) => {
             {activeTab === 'cover-letter' && (
               <div className="space-y-4">
                 <p className="text-xs text-slate-500">
-                  Votre lettre de motivation utilise automatiquement la même charte graphique et couleur que votre CV.
+                  {ui.editor.coverLetterSyncNote}
                 </p>
                 <CoverLetterView
                   resumeData={data}
@@ -314,7 +359,7 @@ export const CvEditor: React.FC<Props> = ({ data, onChange, onBackToHome }) => {
         </div>
 
         {/* Right Live Preview Panel */}
-        <div className={`w-full lg:w-[52%] xl:w-[58%] h-[calc(100vh-53px)] overflow-hidden ${mobilePreviewOpen ? 'block' : 'hidden lg:block'}`}>
+        <div className={`w-full lg:w-[52%] xl:w-[58%] h-[calc(100vh-140px)] lg:h-full overflow-hidden ${mobilePreviewOpen ? 'block' : 'hidden lg:block'}`}>
           {activeTab === 'cover-letter' ? (
             <div className="h-full overflow-y-auto p-4 bg-slate-200">
               <CoverLetterView

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Award, Plus, X, Sparkles } from 'lucide-react';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 interface Props {
   skills: string[];
@@ -9,24 +10,14 @@ interface Props {
   jobTitle?: string;
 }
 
-const COMMON_SUGGESTIONS = [
-  'Gestion de projet', 'Techniques de vente', 'Pack Office (Excel)', 'Communication écrite & orale',
-  'Relation client', 'Négociation B2B', 'Merchandising', 'Anglais professionnel', 'Management d\'équipe',
-  'Résolution de problèmes', 'Analyse de données', 'CRM Salesforce', 'ERP SAP', 'Travail en équipe'
-];
-
-const SOFT_SKILLS_SUGGESTIONS = [
-  'Rigueur & Organisation', 'Sens du service client', 'Esprit d\'équipe', 'Autonomie',
-  'Adaptabilité & Agilité', 'Aisance relationnelle', 'Gestion du stress', 'Écoute active',
-  'Force de proposition', 'Ponctualité'
-];
-
 export const SkillsSection: React.FC<Props> = ({
   skills,
   softSkills,
   onChangeSkills,
   onChangeSoftSkills,
 }) => {
+  const { ui } = useLanguage();
+  const sk = ui.editor.skills;
   const [skillInput, setSkillInput] = useState('');
   const [softInput, setSoftInput] = useState('');
 
@@ -59,17 +50,17 @@ export const SkillsSection: React.FC<Props> = ({
       <div>
         <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
           <Award className="w-5 h-5 text-blue-600" />
-          <span>Compétences techniques & Savoir-être</span>
+          <span>{sk.heading}</span>
         </h2>
         <p className="text-xs text-slate-500 mt-0.5">
-          Les compétences sont analysées en priorité par les robots ATS et les recruteurs.
+          {sk.subheading}
         </p>
       </div>
 
       {/* Hard Skills */}
       <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-3 shadow-2xs">
         <label className="block text-xs font-bold text-slate-800">
-          Compétences techniques & Outils (Hard skills)
+          {sk.hardLabel}
         </label>
 
         <div className="flex gap-2">
@@ -78,16 +69,16 @@ export const SkillsSection: React.FC<Props> = ({
             value={skillInput}
             onChange={(e) => setSkillInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddSkill())}
-            placeholder="Ex : Négociation, Excel TCD, React, Cegid..."
+            placeholder={sk.hardPlaceholder}
             className="flex-1 text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
           />
           <button
             type="button"
             onClick={() => handleAddSkill()}
-            className="inline-flex items-center gap-1 px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition"
+            className="inline-flex items-center gap-1 px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
-            <span>Ajouter</span>
+            <span>{sk.addBtn}</span>
           </button>
         </div>
 
@@ -109,7 +100,7 @@ export const SkillsSection: React.FC<Props> = ({
             </span>
           ))}
           {skills.length === 0 && (
-            <p className="text-xs text-slate-400 italic">Aucune compétence ajoutée pour l'instant.</p>
+            <p className="text-xs text-slate-400 italic">{sk.noHardYet}</p>
           )}
         </div>
 
@@ -117,15 +108,15 @@ export const SkillsSection: React.FC<Props> = ({
         <div className="pt-2 border-t border-slate-100">
           <p className="text-[11px] text-slate-500 mb-1.5 flex items-center gap-1 font-medium">
             <Sparkles className="w-3 h-3 text-amber-500" />
-            <span>Suggestions populaires (cliquez pour ajouter) :</span>
+            <span>{sk.hardSuggestionsLabel}</span>
           </p>
           <div className="flex flex-wrap gap-1.5">
-            {COMMON_SUGGESTIONS.filter(s => !skills.includes(s)).slice(0, 8).map((sugg, i) => (
+            {sk.hardSuggestions.filter(s => !skills.includes(s)).slice(0, 8).map((sugg, i) => (
               <button
                 key={i}
                 type="button"
                 onClick={() => handleAddSkill(sugg)}
-                className="text-[11px] bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 px-2 py-0.5 rounded border border-slate-200 transition"
+                className="text-[11px] bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 px-2 py-0.5 rounded border border-slate-200 transition cursor-pointer"
               >
                 + {sugg}
               </button>
@@ -137,7 +128,7 @@ export const SkillsSection: React.FC<Props> = ({
       {/* Soft Skills */}
       <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-3 shadow-2xs">
         <label className="block text-xs font-bold text-slate-800">
-          Qualités relationnelles & Savoir-être (Soft skills)
+          {sk.softLabel}
         </label>
 
         <div className="flex gap-2">
@@ -146,16 +137,16 @@ export const SkillsSection: React.FC<Props> = ({
             value={softInput}
             onChange={(e) => setSoftInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddSoftSkill())}
-            placeholder="Ex : Esprit d'équipe, Sens de l'organisation, Rigueur..."
+            placeholder={sk.softPlaceholder}
             className="flex-1 text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
           />
           <button
             type="button"
             onClick={() => handleAddSoftSkill()}
-            className="inline-flex items-center gap-1 px-3 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg transition"
+            className="inline-flex items-center gap-1 px-3 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg transition cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
-            <span>Ajouter</span>
+            <span>{sk.addBtn}</span>
           </button>
         </div>
 
@@ -176,7 +167,7 @@ export const SkillsSection: React.FC<Props> = ({
             </span>
           ))}
           {softSkills.length === 0 && (
-            <p className="text-xs text-slate-400 italic">Aucun savoir-être ajouté.</p>
+            <p className="text-xs text-slate-400 italic">{sk.noSoftYet}</p>
           )}
         </div>
 
@@ -184,15 +175,15 @@ export const SkillsSection: React.FC<Props> = ({
         <div className="pt-2 border-t border-slate-100">
           <p className="text-[11px] text-slate-500 mb-1.5 flex items-center gap-1 font-medium">
             <Sparkles className="w-3 h-3 text-amber-500" />
-            <span>Qualités appréciées par les recruteurs :</span>
+            <span>{sk.softSuggestionsLabel}</span>
           </p>
           <div className="flex flex-wrap gap-1.5">
-            {SOFT_SKILLS_SUGGESTIONS.filter(s => !softSkills.includes(s)).slice(0, 7).map((sugg, i) => (
+            {sk.softSuggestions.filter(s => !softSkills.includes(s)).slice(0, 7).map((sugg, i) => (
               <button
                 key={i}
                 type="button"
                 onClick={() => handleAddSoftSkill(sugg)}
-                className="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded border border-slate-200 transition"
+                className="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded border border-slate-200 transition cursor-pointer"
               >
                 + {sugg}
               </button>

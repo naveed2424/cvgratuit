@@ -34,7 +34,7 @@ export const ARTICLE_CREER_UN_CV: BlogPost = {
   socialSnippets: createSocialSnippets(
     "Créer un CV Parfait en 2026 : Le Guide Pratique pour Débutants, Étudiants et Reconversion",
     "créer un cv",
-    "https://cvgratuit.fr/blog/creer-un-cv-parfait-guide-pratique-debutant-etudiant-reconversion-2026"
+    "https://cvgratuite.netlify.app/blog/creer-un-cv-parfait-guide-pratique-debutant-etudiant-reconversion-2026"
   ),
   featuredImage: {
     url: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&auto=format&fit=crop&q=80',
@@ -277,7 +277,7 @@ export const ARTICLE_MARCHE_EMPLOI_FRANCE: BlogPost = {
   socialSnippets: createSocialSnippets(
     "Le Marché de l'Emploi en France en 2026 : Baromètre Salaires & Métiers qui Recrutent",
     "marché de l'emploi en france 2026",
-    "https://cvgratuit.fr/blog/marche-emploi-france-2026-salaires-metiers-qui-recrutent-dares-apec"
+    "https://cvgratuite.netlify.app/blog/marche-emploi-france-2026-salaires-metiers-qui-recrutent-dares-apec"
   ),
   featuredImage: {
     url: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80',

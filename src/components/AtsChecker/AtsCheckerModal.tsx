@@ -1,6 +1,9 @@
 import React from 'react';
 import { ResumeData } from '../../types/resume';
-import { Sparkles, CheckCircle2, AlertCircle, X, ShieldCheck, ArrowRight } from 'lucide-react';
+import { CheckCircle2, AlertCircle, X, ShieldCheck } from 'lucide-react';
+import { useLanguage } from '../../i18n/LanguageContext';
+import { SiteLanguage } from '../../i18n/types';
+import { CV_LABELS } from '../../i18n/cvTranslations';
 
 interface Props {
   isOpen: boolean;
@@ -9,59 +12,127 @@ interface Props {
   onGoToSection?: (sectionId: string) => void;
 }
 
-export function calculateAtsScore(data: ResumeData): {
+export function calculateAtsScore(data: ResumeData, lang: SiteLanguage = 'fr'): {
   score: number;
   checks: { title: string; passed: boolean; tip: string; weight: number }[];
 } {
   const { personalInfo, experiences, education, skills, softSkills, languages } = data;
+  const cvLabels = CV_LABELS[lang] || CV_LABELS.fr;
+
+  const isFr = lang === 'fr';
+  const isDe = lang === 'de';
 
   const checks = [
     {
-      title: 'Titre professionnel précis',
+      title: isFr
+        ? 'Titre professionnel précis'
+        : isDe
+          ? 'Präzise Berufsbezeichnung'
+          : `${cvLabels.profile} — Role Title`,
       passed: Boolean(personalInfo.title && personalInfo.title.length > 3),
-      tip: 'Indiquez un titre de poste identique à l\'offre visée pour matcher à 100% dans l\'ATS.',
+      tip: isFr
+        ? "Indiquez un titre de poste identique à l'offre visée pour matcher à 100% dans l'ATS."
+        : isDe
+          ? 'Nutzen Sie exakt die Berufsbezeichnung aus der Stellenanzeige für optimales ATS-Matching.'
+          : 'Use the exact target role title matching the job description for optimal ATS parsing.',
       weight: 10,
     },
     {
-      title: 'Email et téléphone renseignés',
+      title: isFr
+        ? 'Email et téléphone renseignés'
+        : isDe
+          ? 'E-Mail-Adresse & Telefonnummer'
+          : `${cvLabels.emailLabel} & ${cvLabels.phoneLabel}`,
       passed: Boolean(personalInfo.email && personalInfo.phone),
-      tip: 'Les coordonnées sont indispensables pour que les recruteurs vous convoquent.',
+      tip: isFr
+        ? 'Les coordonnées sont indispensables pour que les recruteurs vous convoquent.'
+        : isDe
+          ? 'Vollständige Kontaktdaten sind für schnelle Rückrufe durch Personalverantwortliche unerlässlich.'
+          : 'Complete contact details are essential for recruiters to schedule interviews.',
       weight: 15,
     },
     {
-      title: 'Accroche / Profil professionnel rédigé',
+      title: isFr
+        ? 'Accroche / Profil professionnel rédigé'
+        : isDe
+          ? 'Aussagekräftiges Berufsprofil'
+          : cvLabels.professionalProfile,
       passed: Boolean(personalInfo.summary && personalInfo.summary.length >= 60),
-      tip: 'Une synthèse de 3 lignes capte l\'attention du recruteur en moins de 6 secondes.',
+      tip: isFr
+        ? "Une synthèse de 3 lignes capte l'attention du recruteur en moins de 6 secondes."
+        : isDe
+          ? 'Eine prägnante Zusammenfassung in 3 Zeilen überzeugt Personaler in unter 6 Sekunden.'
+          : 'A concise 3-line summary captures recruiter attention within the first 6 seconds.',
       weight: 15,
     },
     {
-      title: 'Expériences avec réalisations chiffrées',
-      passed: experiences.length >= 2 && experiences.some(e => e.highlights && e.highlights.length >= 2),
-      tip: 'Incluez des chiffres (%, CA, nombre de clients) pour prouver votre impact réel.',
+      title: isFr
+        ? 'Expériences avec réalisations chiffrées'
+        : isDe
+          ? 'Berufserfahrung mit messbaren Erfolgen'
+          : cvLabels.experience,
+      passed: experiences.length >= 2 && experiences.some((e) => e.highlights && e.highlights.length >= 2),
+      tip: isFr
+        ? 'Incluez des chiffres (%, CA, nombre de clients) pour prouver votre impact réel.'
+        : isDe
+          ? 'Ergänzen Sie konkrete Zahlen (%, Umsatz, Teamgröße), um Ihren Beitrag messbar zu belegen.'
+          : 'Include measurable KPIs (%, revenue, team size) to demonstrate concrete business impact.',
       weight: 20,
     },
     {
-      title: 'Compétences techniques clés (Hard skills)',
+      title: isFr
+        ? 'Compétences techniques clés (Hard skills)'
+        : isDe
+          ? 'Relevante Fachkompetenzen (Hard Skills)'
+          : cvLabels.keySkills,
       passed: skills.length >= 5,
-      tip: 'Les robots ATS scannent prioritairement ces mots-clés techniques.',
+      tip: isFr
+        ? 'Les robots ATS scannent prioritairement ces mots-clés techniques.'
+        : isDe
+          ? 'ATS-Systeme werten technische Schlüsselbegriffe und Tool-Kenntnisse zuerst aus.'
+          : 'ATS parsers match technical tools and domain keywords against job requirements first.',
       weight: 15,
     },
     {
-      title: 'Qualités humaines & Savoir-être',
+      title: isFr
+        ? 'Qualités humaines & Savoir-être'
+        : isDe
+          ? 'Soft Skills & Persönliche Stärken'
+          : cvLabels.softSkillsHeading,
       passed: softSkills.length >= 3,
-      tip: 'Très valorisé par les cabinets de recrutement et managers en France.',
+      tip: isFr
+        ? 'Très valorisé par les cabinets de recrutement et managers.'
+        : isDe
+          ? 'Soziale Kompetenzen und Teamfähigkeit sind entscheidende Kriterien im Fachgespräch.'
+          : 'Strong behavioral and collaboration traits reinforce team culture fit.',
       weight: 10,
     },
     {
-      title: 'Diplômes et parcours de formation',
+      title: isFr
+        ? 'Diplômes et parcours de formation'
+        : isDe
+          ? 'Ausbildung, Studium & Abschlüsse'
+          : cvLabels.education,
       passed: education.length >= 1,
-      tip: 'Mentionnez votre diplôme le plus élevé et l\'année d\'obtention.',
+      tip: isFr
+        ? "Mentionnez votre diplôme le plus élevé et l'année d'obtention."
+        : isDe
+          ? 'Geben Sie Ihren höchsten Bildungsabschluss inklusive Abschlussjahr klar an.'
+          : 'List your highest academic qualification and graduation year clearly.',
       weight: 10,
     },
     {
-      title: 'Langues vivantes avec niveau CECRL',
+      title: isFr
+        ? 'Langues vivantes avec niveau CECRL'
+        : isDe
+          ? 'Sprachkenntnisse mit GER-Niveau'
+          : cvLabels.languages,
       passed: languages.length >= 1,
-      tip: 'Précisez votre niveau réel (ex : B2, C1 ou Langue maternelle).',
+      tip: isFr
+        ? 'Précisez votre niveau réel (ex : B2, C1 ou Langue maternelle).'
+        : isDe
+          ? 'Nennen Sie Ihr Sprachniveau präzise (z. B. B2, C1 oder Muttersprache).'
+          : 'Indicate standardized proficiency levels (e.g., B2, C1, or Native).',
       weight: 5,
     },
   ];
@@ -72,9 +143,11 @@ export function calculateAtsScore(data: ResumeData): {
 }
 
 export const AtsCheckerModal: React.FC<Props> = ({ isOpen, onClose, data }) => {
+  const { lang, ui } = useLanguage();
+
   if (!isOpen) return null;
 
-  const { score, checks } = calculateAtsScore(data);
+  const { score, checks } = calculateAtsScore(data, lang);
 
   const getScoreColor = () => {
     if (score >= 85) return 'text-emerald-600 bg-emerald-50 border-emerald-200';
@@ -83,9 +156,9 @@ export const AtsCheckerModal: React.FC<Props> = ({ isOpen, onClose, data }) => {
   };
 
   const getScoreLabel = () => {
-    if (score >= 85) return 'Excellent – CV optimisé pour 98% des logiciels ATS';
-    if (score >= 70) return 'Bon niveau – Quelques ajustements conseillés';
-    return 'À peaufiner – Renseignez les rubriques clés pour maximiser vos chances';
+    if (score >= 85) return ui.editor.atsModal.excellentLabel;
+    if (score >= 70) return ui.editor.atsModal.goodLabel;
+    return ui.editor.atsModal.improveLabel;
   };
 
   return (
@@ -99,10 +172,10 @@ export const AtsCheckerModal: React.FC<Props> = ({ isOpen, onClose, data }) => {
             </div>
             <div>
               <h2 className="text-base font-bold text-slate-900">
-                Audit de compatibilité ATS & Recruteurs
+                {ui.editor.atsModal.title}
               </h2>
               <p className="text-xs text-slate-500">
-                Analyse en temps réel de votre CV selon les critères des DRH en France.
+                {ui.editor.atsModal.subtitle}
               </p>
             </div>
           </div>
@@ -123,7 +196,7 @@ export const AtsCheckerModal: React.FC<Props> = ({ isOpen, onClose, data }) => {
           <div className="space-y-1">
             <h3 className="text-sm font-bold text-slate-900">{getScoreLabel()}</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Les recruteurs et robots de tri (Taleo, Workday, Welcome to the Jungle) recherchent une structure claire, des mots-clés précis et des réalisations mesurables.
+              {ui.editor.atsModal.description}
             </p>
           </div>
         </div>
@@ -131,7 +204,7 @@ export const AtsCheckerModal: React.FC<Props> = ({ isOpen, onClose, data }) => {
         {/* Detailed checklist */}
         <div className="p-5 overflow-y-auto space-y-3">
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-            Critères vérifiés sur votre CV :
+            {ui.editor.atsModal.criteriaHeading}
           </h4>
 
           {checks.map((check, idx) => (
@@ -154,7 +227,7 @@ export const AtsCheckerModal: React.FC<Props> = ({ isOpen, onClose, data }) => {
                   <span className={`text-[10px] px-1.5 py-0.2 rounded font-semibold ${
                     check.passed ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
                   }`}>
-                    {check.passed ? `+${check.weight} pts` : `À compléter`}
+                    {check.passed ? `+${check.weight} pts` : ui.editor.atsModal.completedBadge}
                   </span>
                 </div>
                 <p className="text-[11px] text-slate-600 leading-snug">
@@ -169,9 +242,9 @@ export const AtsCheckerModal: React.FC<Props> = ({ isOpen, onClose, data }) => {
         <div className="p-4 border-t border-slate-200 bg-slate-50 flex justify-end">
           <button
             onClick={onClose}
-            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition"
+            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition cursor-pointer"
           >
-            Continuer la modification du CV
+            {ui.editor.atsModal.continueBtn}
           </button>
         </div>
       </div>

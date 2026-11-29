@@ -1,51 +1,983 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://cvgratuit.fr/</loc>
-    <lastmod>2026-10-22</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://cvgratuite.netlify.app/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://cvgratuit.fr/" />
-    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuit.fr/" />
-    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://cvgratuit.fr/?lang=fr-be" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://cvgratuit.fr/?lang=fr-ca" />
-    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://cvgratuit.fr/?lang=fr-ch" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/" />
   </url>
   <url>
-    <loc>https://cvgratuit.fr/#modeles</loc>
-    <lastmod>2026-10-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://cvgratuite.netlify.app/?lang=en</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/" />
   </url>
   <url>
-    <loc>https://cvgratuit.fr/#metiers</loc>
-    <lastmod>2026-10-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://cvgratuite.netlify.app/?lang=de</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/" />
   </url>
   <url>
-    <loc>https://cvgratuit.fr/#lettre-motivation</loc>
-    <lastmod>2026-10-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://cvgratuite.netlify.app/?lang=es</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/" />
   </url>
   <url>
-    <loc>https://cvgratuit.fr/#ats-checker</loc>
-    <lastmod>2026-10-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://cvgratuite.netlify.app/?lang=it</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/" />
   </url>
   <url>
-    <loc>https://cvgratuit.fr/#guide-eeat</loc>
-    <lastmod>2026-10-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://cvgratuite.netlify.app/?lang=pt</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/" />
   </url>
   <url>
-    <loc>https://cvgratuit.fr/#faq</loc>
-    <lastmod>2026-10-22</lastmod>
+    <loc>https://cvgratuite.netlify.app/?lang=nl</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/" />
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/?lang=pl</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/" />
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/?lang=ar</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/" />
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/?lang=tr</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/" />
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/?lang=ru</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/" />
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/?lang=ja</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/" />
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/editeur</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/editeur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/editeur?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/editeur?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/editeur?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/editeur?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/editeur?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/editeur?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/editeur?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/editeur?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/editeur?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/editeur?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/editeur?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/editeur" />
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/editeur?lang=en</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/editeur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/editeur?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/editeur?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/editeur?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/editeur?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/editeur?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/editeur?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/editeur?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/editeur?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/editeur?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/editeur?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/editeur?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/editeur" />
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/editeur?lang=de</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/editeur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/editeur?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/editeur?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/editeur?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/editeur?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/editeur?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/editeur?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/editeur?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/editeur?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/editeur?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/editeur?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/editeur?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/editeur" />
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/editeur?lang=es</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/editeur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/editeur?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/editeur?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/editeur?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/editeur?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/editeur?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/editeur?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/editeur?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/editeur?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/editeur?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/editeur?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/editeur?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/editeur" />
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/editeur?lang=it</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/editeur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/editeur?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/editeur?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/editeur?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/editeur?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/editeur?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/editeur?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/editeur?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/editeur?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/editeur?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/editeur?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/editeur?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/editeur" />
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/editeur?lang=pt</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/editeur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/editeur?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/editeur?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/editeur?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/editeur?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/editeur?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/editeur?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/editeur?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/editeur?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/editeur?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/editeur?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/editeur?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/editeur" />
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/editeur?lang=nl</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/editeur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/editeur?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/editeur?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/editeur?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/editeur?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/editeur?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/editeur?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/editeur?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/editeur?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/editeur?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/editeur?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/editeur?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/editeur" />
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/editeur?lang=pl</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/editeur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/editeur?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/editeur?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/editeur?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/editeur?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/editeur?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/editeur?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/editeur?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/editeur?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/editeur?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/editeur?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/editeur?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/editeur" />
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/editeur?lang=ar</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/editeur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/editeur?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/editeur?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/editeur?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/editeur?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/editeur?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/editeur?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/editeur?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/editeur?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/editeur?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/editeur?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/editeur?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/editeur" />
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/editeur?lang=tr</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/editeur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/editeur?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/editeur?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/editeur?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/editeur?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/editeur?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/editeur?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/editeur?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/editeur?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/editeur?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/editeur?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/editeur?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/editeur" />
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/editeur?lang=ru</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/editeur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/editeur?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/editeur?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/editeur?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/editeur?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/editeur?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/editeur?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/editeur?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/editeur?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/editeur?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/editeur?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/editeur?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/editeur" />
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/editeur?lang=ja</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://cvgratuite.netlify.app/editeur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cvgratuite.netlify.app/editeur?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://cvgratuite.netlify.app/editeur?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://cvgratuite.netlify.app/editeur?lang=es" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://cvgratuite.netlify.app/editeur?lang=it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://cvgratuite.netlify.app/editeur?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://cvgratuite.netlify.app/editeur?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://cvgratuite.netlify.app/editeur?lang=pl" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cvgratuite.netlify.app/editeur?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr-TR" href="https://cvgratuite.netlify.app/editeur?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://cvgratuite.netlify.app/editeur?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://cvgratuite.netlify.app/editeur?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cvgratuite.netlify.app/editeur" />
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/avis</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/a-propos</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/contact</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/cgu</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.45</priority>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/mentions-legales</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.45</priority>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/confidentialite</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.45</priority>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/premier-cv-stage-etudiant-sans-experience-modele-exemple-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-23-premier-stage-hero.jpg</image:loc>
+      <image:title>Premier CV pour un Stage ou Étudiant sans Expérience : Structure, Projets Académiques et Exemples Gagnants (2026)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/cv-europass-vs-cv-francais-allemagne-suisse-belgique-europe-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-24-europass-europe-hero.jpg</image:loc>
+      <image:title>CV Europass vs CV Français &amp; Allemand (Lebenslauf) : Quel Format Choisir pour Travailler en Europe en 2026 ?</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/traduire-adapter-cv-anglais-uk-usa-sans-faux-amis-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-25-cv-anglais-hero.jpg</image:loc>
+      <image:title>Comment Traduire son CV en Anglais (UK vs USA) Sans Faux-Amis : Vocabulaire RH, Diplômes et Verbes d’Action (2026)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/cv-cadre-superieur-manager-director-1-ou-2-pages-exemples-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-26-cadre-manager-hero.jpg</image:loc>
+      <image:title>CV Cadre Supérieur, Manager &amp; Directeur (2026) : 1 ou 2 Pages, Gestion de P&amp;L, Leadership et Indicateurs d’Impact</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/valoriser-missions-interim-cdd-courts-sur-cv-sans-paraitre-instable</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-27-interim-cdd-hero.jpg</image:loc>
+      <image:title>Comment Mettre des Missions d’Intérim et CDD Courts sur Son CV Sans Paraître Instable (Exemples Avant/Après 2026)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/portfolio-github-lien-cliquable-qr-code-sur-cv-pdf-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-28-portfolio-qrcode-hero.jpg</image:loc>
+      <image:title>Portfolio, GitHub &amp; QR Code sur un CV PDF en 2026 : Quand Cela Booste Votre Candidature et Quand l’ATS Bloque</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/objet-email-corps-message-envoyer-cv-pdf-5-modeles-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-29-email-candidature-hero.jpg</image:loc>
+      <image:title>Quel Objet d’Email et Quel Texte Écrire pour Envoyer Son CV en PDF en 2026 ? (+5 Modèles Efficaces à Copier)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/lettre-de-motivation-stage-bts-licence-master-modeles-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-30-lettre-stage-hero.jpg</image:loc>
+      <image:title>Lettre de Motivation de Stage (BTS, BUT, Licence, Master) : Structure en 3 Paragraphes et Exemples Prêts à Adapter (2026)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/reussir-tests-logique-personnalite-assessment-recrutement-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-31-tests-logique-hero.jpg</image:loc>
+      <image:title>Tests de Logique, Personnalité &amp; Mises en Situation en Recrutement (2026) : Comment S’y Préparer et Éviter les Pièges</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/valoriser-vae-validation-acquis-experience-sur-cv-certification-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-32-vae-diplome-hero.jpg</image:loc>
+      <image:title>Comment Valoriser une VAE (Validation des Acquis de l’Expérience) ou un Titre RNCP sur Son CV en 2026 ?</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/verificateur-score-ats-cv-gratuit-en-ligne-france-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-13-ats-checker-hero.jpg</image:loc>
+      <image:title>Vérificateur de Score ATS Gratuit en Ligne : Comment Analyser Votre CV Avant de Postuler en France (Méthode 2026)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/generateur-accroche-cv-gratuit-exemples-par-metier-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-14-accroche-hero.jpg</image:loc>
+      <image:title>Générateur d’Accroche CV Gratuit en Français : 18 Exemples par Métier pour Capter l’Attention en 6 Secondes</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/realisations-chiffrees-verbes-action-cv-generateur-gratuit</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-15-puces-chiffres-hero.jpg</image:loc>
+      <image:title>Transformer Ses Expériences en Réalisations Chiffrées sur un CV : Verbes d’Action, Exemples et Générateur Gratuit</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/creer-lettre-motivation-assortie-cv-pdf-gratuit-modeles</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-16-lettre-assortie-hero.jpg</image:loc>
+      <image:title>Créer une Lettre de Motivation Assortie à Son CV en PDF Gratuitement : Modèles Spontanée, Réponse et Stage</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/faire-cv-gratuit-sans-inscription-ni-carte-bancaire-rgpd</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-17-rgpd-json-hero.jpg</image:loc>
+      <image:title>Créer un CV Sans Créer de Compte ni Laisser Ses Données : Le Guide Confidentialité RGPD &amp; Sauvegarde JSON Locale</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/exemples-cv-pre-remplis-par-metier-france-modifier-gratuit</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-18-metiers-presets-hero.jpg</image:loc>
+      <image:title>Exemples de CV Déjà Remplis par Métier en France : Comment Partir d’une Trame Professionnelle et la Personnaliser Gratuitement</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/couleurs-polices-mise-en-page-cv-a4-quel-modele-choisir</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-19-style-couleurs-hero.jpg</image:loc>
+      <image:title>Couleurs, Polices et Mise en Page d’un CV A4 en France : Quel Modèle Choisir selon Votre Secteur ?</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/cv-avec-ou-sans-photo-france-droit-travail-rendu-a4-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-20-photo-cv-hero.jpg</image:loc>
+      <image:title>CV Avec ou Sans Photo en France en 2026 ? Ce que Dit le Code du Travail (L1132-1) et Comment Contrôler Votre Rendu A4</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/checklist-verification-cv-complet-7-rubriques-avant-envoi</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-21-checklist-100-hero.jpg</image:loc>
+      <image:title>Checklist Avant d’Envoyer Votre CV : Les 7 Rubriques Indispensables pour Passer de 50 % à 100 % de Complétude Sans Oubli Critique</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/comment-indiquer-niveau-langue-cecrl-soft-skills-sur-cv</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-22-langues-cecrl-hero.jpg</image:loc>
+      <image:title>Comment Indiquer Son Niveau de Langue (CECRL A2 à C2) et Équilibrer Hard Skills / Soft Skills sur Son CV en France</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/comment-faire-cv-compatible-ats-gratuitement-france-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-01-ats-cv-scan.jpg</image:loc>
+      <image:title>Comment Faire un CV Compatible ATS Gratuitement en France : Le Guide Technique 2026 pour Passer Tous les Filtres Automatiques</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/comment-justifier-un-trou-sur-son-cv-sans-mentir-exemples</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-02-trou-cv-redaction.jpg</image:loc>
+      <image:title>Comment Justifier un Trou sur Son CV Sans Mentir : 8 Formulations Approuvées par les Recruteurs Français en 2026</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/reconversion-professionnelle-50-ans-france-metiers-cpf-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-03-reconversion-50-ans.jpg</image:loc>
+      <image:title>Reconversion Professionnelle à 50 Ans en France : Quels Métiers Recrutent Sans Préjugés et Comment Financer sa Transition avec le CPF ?</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/bilan-de-competences-finance-cpf-demarches-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-04-cpf-session.jpg</image:loc>
+      <image:title>Bilan de Compétences Financé par le CPF en 2026 : Démarches Exactes, Coût Réel et Pièges Commerciaux à Éviter</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/lettre-de-motivation-reconversion-professionnelle-sans-experience</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-05-lettre-reconversion.jpg</image:loc>
+      <image:title>Lettre de Motivation pour Reconversion Professionnelle Sans Expérience dans le Secteur : Modèle Complet et Stratégie d’Accroche</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/comment-relancer-recruteur-par-email-apres-envoi-cv-modeles</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-06-relance-cafe.jpg</image:loc>
+      <image:title>Comment Relancer un Recruteur par E-mail Après Avoir Envoyé Son CV Sans Passer pour Insistant (Modèles Prêts à Copier)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/reussir-entretien-embauche-visioconference-conseils-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-07-visio-interview.jpg</image:loc>
+      <image:title>Réussir un Entretien d’Embauche en Visioconférence (Teams, Zoom) en 2026 : Cadre, Son, Langage Corporel et Anti-Sèches Autorisées</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/que-repondre-ou-vous-voyez-vous-dans-5-ans-entretien</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-08-entretien-questions.jpg</image:loc>
+      <image:title>Que Répondre à « Où Vous Voyez-Vous dans 5 Ans ? » et « Quel est Votre Plus Grand Défaut ? » : Exemples Parfaits par Métier</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/comment-optimiser-profil-linkedin-pour-etre-contacte-recruteurs</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-09-linkedin-mobile.jpg</image:loc>
+      <image:title>Comment Optimiser Son Profil LinkedIn Pour Être Contacté par les Recruteurs en France : Titre, Résumé et Mots-Clés Booléens</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/quand-postuler-alternance-en-france-salaire-apprenti-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-10-alternance-etudiant.jpg</image:loc>
+      <image:title>Alternance en France en 2026 : Quand Postuler, Comment Rédiger un CV d’Apprenti et Quels Salaires Espérer par Âge ?</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/rupture-conventionnelle-ou-demission-reconversion-droits-chomage-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-11-rupture-contrat.jpg</image:loc>
+      <image:title>Rupture Conventionnelle ou Démission Pour Reconversion : Calcul Comparatif des Droits au Chômage France Travail en 2026</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/semaine-de-4-jours-entreprises-qui-recrutent-france-impact-salaire</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://cvgratuite.netlify.app/images/blog/blog-12-semaine-4-jours.jpg</image:loc>
+      <image:title>Semaine de 4 Jours et Temps Partiel Choisi en France : Entreprises qui Recrutent, Impact Salaire et Droits Légaux en 2026</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/lettre-de-motivation-2026-methode-vous-moi-nous</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
+      <image:title>La Lettre de Motivation en 2026 est-elle Morte ? Comment Rédiger une Lettre Courte (150-250 Mots) selon la Méthode « Vous-Moi-Nous » qui Déclenche 42% d&apos;Entretiens en Plus</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/marche-cache-emploi-france-candidature-spontanee-reseau-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1200&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
+      <image:title>Le Marché Caché de l&apos;Emploi en France : 7 Stratégies Concrètes pour Décrocher un CDI sans Jamais Répondre à une Annonce Publique (Méthode Infiltrée 2026)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/grille-salaires-2026-france-negocier-augmentation</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
+      <image:title>Grille des Salaires 2026 en France : Combien Devriez-Vous Gagner selon Votre Métier et Comment Négocier une Augmentation de +10% à +15% sans Braquer Votre Manager</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/cv-sans-experience-premier-emploi-etudiant-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
+      <image:title>CV Sans Expérience ou Premier Emploi en 2026 : Le Guide Ultime pour Transformer Vos Études, Bénévolat et Projets Personnels en un Profil Irrésistible pour les Recruteurs</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/les-7-avantages-insoupconnes-dun-bon-cv-entretiens-salaire-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=1200&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
+      <image:title>Les 7 Avantages Insoupçonnés d&apos;un Bon CV en 2026 : Pourquoi un Document Soigné Multiplie Vos Entretiens par 4 et Augmente Votre Salaire de 18%</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/conditions-de-travail-en-france-droits-salaries-35h-teletravail-guide-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1200&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
+      <image:title>Conditions de Travail en France en 2026 : Droits des Salariés, 35 Heures, Télétravail et Avantages Sociaux (Le Guide Complet pour les Travailleurs)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/comment-faire-un-cv-gratuit-en-ligne-sans-abonnement-guide-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=1200&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
+      <image:title>Comment Faire un CV Gratuit en Ligne en 2026 : Le Guide Ultime Sans Inscription, Sans Arnaque d&apos;Abonnement Caché et 100% Conforme ATS</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/modeles-cv-gratuits-telecharger-valides-recruteurs-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1200&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
+      <image:title>Modèles de CV Gratuits 2026 : Les 10 Formats Validés par les Recruteurs Français pour Décrocher 3 Fois Plus d&apos;Entretiens</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/creer-un-cv-parfait-guide-pratique-debutant-etudiant-reconversion-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
+      <image:title>Créer un CV Parfait en 2026 : Le Guide Pratique pour Débutants, Étudiants et Reconversion (Exemples Concrets, Verbes d&apos;Action et Modèles ATS Gratuits)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/marche-emploi-france-2026-salaires-metiers-qui-recrutent-dares-apec</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
+      <image:title>Le Marché de l&apos;Emploi en France en 2026 : Baromètre des Salaires, Métiers qui Recrutent le Plus et Secteurs en Pénurie Aiguë (Enquête Dares &amp; Apec)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/ia-recrutement-cv-filtres-ats-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
+      <image:title>Recrutement par IA en 2026 : Pourquoi 78% des CV sont rejetés en moins de 6 secondes et comment déjouer les algorithmes ATS</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/questions-pieges-entretien-embauche-methode-star-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1200&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
+      <image:title>« Parlez-moi d&apos;un de vos échecs » : Les 7 questions pièges en entretien d&apos;embauche et les réponses qui séduisent les recruteurs en 2026</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/reconversion-professionnelle-cpf-financement-competences-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
+      <image:title>Changer de métier en 2026 sans perdre ses droits : Le guide complet du CPF, du Projet de Transition Professionnelle (PTP) et des métiers d&apos;avenir</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/rediger-lettre-motivation-methode-vous-moi-nous-exemples-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
+      <image:title>La lettre de motivation est-elle morte ? Non : voici comment la méthode « Vous / Moi / Nous » triple vos taux de réponse en 2026</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/marche-cache-emploi-recrutement-linkedin-networking-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1200&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
+      <image:title>Le Marché Caché de l&apos;Emploi : Comment décrocher les 70% d&apos;offres jamais publiées sur Internet sans piston en 2026</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cvgratuite.netlify.app/blog/comment-faire-un-cv-parfait-structure-normes-francaises-2026</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=1200&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
+      <image:title>Comment faire un CV parfait en 2026 : Structure idéale, rubriques indispensables et normes françaises approuvées par les recruteurs</image:title>
+    </image:image>
   </url>
 </urlset>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ExperienceItem } from '../../types/resume';
-import { Briefcase, Plus, Trash2, ChevronDown, ChevronUp, Sparkles, Loader2, GripVertical } from 'lucide-react';
+import { Briefcase, Plus, Trash2, ChevronDown, ChevronUp, Sparkles, Loader2 } from 'lucide-react';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 interface Props {
   experiences: ExperienceItem[];
@@ -9,22 +10,23 @@ interface Props {
 }
 
 export const ExperienceSection: React.FC<Props> = ({ experiences, onChange, onGenerateAiBullets }) => {
+  const { ui, cv } = useLanguage();
+  const ex = ui.editor.experience;
   const [expandedId, setExpandedId] = useState<string | null>(experiences[0]?.id || null);
   const [loadingAiId, setLoadingAiId] = useState<string | null>(null);
 
   const handleAdd = () => {
     const newItem: ExperienceItem = {
       id: `exp-${Date.now()}`,
-      role: 'Nouveau Poste',
-      company: 'Nom de l\'Entreprise',
-      location: 'Paris, France',
-      startDate: 'Janvier 2023',
-      endDate: 'Présent',
+      role: ex.newRoleDefault,
+      company: ex.newCompanyDefault,
+      location: cv.coverLetter.defaultCity,
+      startDate: '2024',
+      endDate: cv.present,
       current: true,
-      description: 'Missions principales et responsabilités confiées.',
+      description: ex.newDescDefault,
       highlights: [
-        'Dépassement des objectifs fixés de 15% grâce à une gestion proactive.',
-        'Mise en place de nouveaux processus optimisant le temps de traitement de 20%.'
+        ex.newHighlightDefault,
       ]
     };
     onChange([newItem, ...experiences]);
@@ -42,7 +44,7 @@ export const ExperienceSection: React.FC<Props> = ({ experiences, onChange, onGe
   const handleAddHighlight = (expId: string) => {
     const exp = experiences.find(e => e.id === expId);
     if (!exp) return;
-    const newHighlights = [...exp.highlights, 'Nouvelle réalisation chiffrée avec verbe d\'action'];
+    const newHighlights = [...exp.highlights, ex.newHighlightDefault];
     handleUpdate(expId, { highlights: newHighlights });
   };
 
@@ -80,19 +82,19 @@ export const ExperienceSection: React.FC<Props> = ({ experiences, onChange, onGe
         <div>
           <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
             <Briefcase className="w-5 h-5 text-blue-600" />
-            <span>Expériences professionnelles</span>
+            <span>{ex.heading}</span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            Mettez en avant vos résultats chiffrés et compétences acquises.
+            {ex.subheading}
           </p>
         </div>
         <button
           type="button"
           onClick={handleAdd}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-2xs transition"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-2xs transition cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" />
-          <span>Ajouter un poste</span>
+          <span>{ex.addBtn}</span>
         </button>
       </div>
 
@@ -116,10 +118,10 @@ export const ExperienceSection: React.FC<Props> = ({ experiences, onChange, onGe
                   </span>
                   <div>
                     <h3 className="text-xs font-bold text-slate-900">
-                      {exp.role || 'Poste non renseigné'}
+                      {exp.role || ex.unnamedRole}
                     </h3>
                     <p className="text-[11px] text-slate-500">
-                      {exp.company} {exp.location ? `• ${exp.location}` : ''} | {exp.startDate} - {exp.current ? 'Présent' : exp.endDate}
+                      {exp.company} {exp.location ? `• ${exp.location}` : ''} | {exp.startDate} - {exp.current ? cv.present : exp.endDate}
                     </p>
                   </div>
                 </div>
@@ -149,22 +151,20 @@ export const ExperienceSection: React.FC<Props> = ({ experiences, onChange, onGe
                 <div className="p-4 space-y-4 bg-white">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">Intitulé du poste *</label>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">{ex.roleLabel}</label>
                       <input
                         type="text"
                         value={exp.role}
                         onChange={(e) => handleUpdate(exp.id, { role: e.target.value })}
-                        placeholder="Ex : Conseiller de vente Senior"
                         className="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">Entreprise *</label>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">{ex.companyLabel}</label>
                       <input
                         type="text"
                         value={exp.company}
                         onChange={(e) => handleUpdate(exp.id, { company: e.target.value })}
-                        placeholder="Ex : Galeries Lafayette"
                         className="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
                       />
                     </div>
@@ -172,28 +172,26 @@ export const ExperienceSection: React.FC<Props> = ({ experiences, onChange, onGe
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">Ville / Lieu</label>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">{ex.locationLabel}</label>
                       <input
                         type="text"
                         value={exp.location}
                         onChange={(e) => handleUpdate(exp.id, { location: e.target.value })}
-                        placeholder="Ex : Paris, France"
                         className="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">Date de début *</label>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">{ex.startDateLabel}</label>
                       <input
                         type="text"
                         value={exp.startDate}
                         onChange={(e) => handleUpdate(exp.id, { startDate: e.target.value })}
-                        placeholder="Ex : Septembre 2022"
                         className="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
                       />
                     </div>
                     <div>
                       <div className="flex justify-between items-center mb-1">
-                        <label className="text-xs font-semibold text-slate-700">Date de fin</label>
+                        <label className="text-xs font-semibold text-slate-700">{ex.endDateLabel}</label>
                         <label className="inline-flex items-center gap-1 text-[11px] text-slate-600 cursor-pointer">
                           <input
                             type="checkbox"
@@ -201,15 +199,14 @@ export const ExperienceSection: React.FC<Props> = ({ experiences, onChange, onGe
                             onChange={(e) => handleUpdate(exp.id, { current: e.target.checked })}
                             className="rounded text-blue-600 focus:ring-blue-500"
                           />
-                          <span>En poste</span>
+                          <span>{ex.currentLabel}</span>
                         </label>
                       </div>
                       <input
                         type="text"
                         disabled={exp.current}
-                        value={exp.current ? 'Présent' : exp.endDate}
+                        value={exp.current ? cv.present : exp.endDate}
                         onChange={(e) => handleUpdate(exp.id, { endDate: e.target.value })}
-                        placeholder="Ex : Août 2024"
                         className="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none disabled:bg-slate-100 disabled:text-slate-400"
                       />
                     </div>
@@ -217,13 +214,12 @@ export const ExperienceSection: React.FC<Props> = ({ experiences, onChange, onGe
 
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Contexte de la mission (optionnel)
+                      {ex.descriptionLabel}
                     </label>
                     <input
                       type="text"
                       value={exp.description}
                       onChange={(e) => handleUpdate(exp.id, { description: e.target.value })}
-                      placeholder="Ex : Au sein d'une équipe de 8 personnes, animation du corner maroquinerie..."
                       className="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
                     />
                   </div>
@@ -232,7 +228,7 @@ export const ExperienceSection: React.FC<Props> = ({ experiences, onChange, onGe
                   <div className="space-y-2 pt-2 border-t border-slate-100">
                     <div className="flex items-center justify-between">
                       <label className="text-xs font-semibold text-slate-800">
-                        Réalisations concrètes & Chiffres clés (recommandé pour l'ATS)
+                        {ex.highlightsLabel}
                       </label>
                       <button
                         type="button"
@@ -241,7 +237,7 @@ export const ExperienceSection: React.FC<Props> = ({ experiences, onChange, onGe
                         className="inline-flex items-center gap-1 text-xs text-blue-600 hover:text-blue-700 font-semibold bg-blue-50 hover:bg-blue-100 px-2 py-0.5 rounded transition cursor-pointer"
                       >
                         {loadingAiId === exp.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3 text-blue-600" />}
-                        <span>{loadingAiId === exp.id ? 'Génération...' : '+ Puces suggérées par l\'IA'}</span>
+                        <span>{loadingAiId === exp.id ? ex.aiGenerating : ex.aiBullets}</span>
                       </button>
                     </div>
 
@@ -253,14 +249,12 @@ export const ExperienceSection: React.FC<Props> = ({ experiences, onChange, onGe
                             rows={2}
                             value={hl}
                             onChange={(e) => handleUpdateHighlight(exp.id, hlIdx, e.target.value)}
-                            placeholder="Action + Résultat chiffré (Ex : Dépassement de 118% des objectifs de vente...)"
                             className="flex-1 text-xs px-3 py-1.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none leading-relaxed"
                           />
                           <button
                             type="button"
                             onClick={() => handleDeleteHighlight(exp.id, hlIdx)}
                             className="p-1 text-slate-300 hover:text-red-500 transition mt-1"
-                            title="Supprimer cette puce"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -271,10 +265,10 @@ export const ExperienceSection: React.FC<Props> = ({ experiences, onChange, onGe
                     <button
                       type="button"
                       onClick={() => handleAddHighlight(exp.id)}
-                      className="text-xs text-blue-600 hover:text-blue-700 font-medium inline-flex items-center gap-1 pt-1"
+                      className="text-xs text-blue-600 hover:text-blue-700 font-medium inline-flex items-center gap-1 pt-1 cursor-pointer"
                     >
                       <Plus className="w-3 h-3" />
-                      <span>Ajouter une réalisation</span>
+                      <span>{ex.addHighlight}</span>
                     </button>
                   </div>
                 </div>

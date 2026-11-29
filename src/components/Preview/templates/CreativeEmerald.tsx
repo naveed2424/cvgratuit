@@ -1,23 +1,25 @@
 import React from 'react';
 import { ResumeData } from '../../../types/resume';
 import { Mail, Phone, MapPin, Globe, Linkedin, Sparkles } from 'lucide-react';
+import { useLanguage } from '../../../i18n/LanguageContext';
 
 interface TemplateProps {
   data: ResumeData;
 }
 
 export const CreativeEmerald: React.FC<TemplateProps> = ({ data }) => {
+  const { cv, isRtl } = useLanguage();
   const { personalInfo, experiences, education, skills, softSkills, languages, interests, style } = data;
   const primaryColor = style.primaryColor || '#059669';
 
   return (
-    <div className={`a4-sheet bg-white text-slate-800 ${style.fontFamily === 'serif' ? 'font-serif-cv' : style.fontFamily === 'display' ? 'font-display-cv' : style.fontFamily === 'mono' ? 'font-mono-cv' : 'font-sans-cv'} flex flex-col min-h-[297mm] shadow-lg print:shadow-none print:w-full border-t-8`} style={{ borderColor: primaryColor }}>
+    <div dir={isRtl ? 'rtl' : 'ltr'} className={`a4-sheet bg-white text-slate-800 ${style.fontFamily === 'serif' ? 'font-serif-cv' : style.fontFamily === 'display' ? 'font-display-cv' : style.fontFamily === 'mono' ? 'font-mono-cv' : 'font-sans-cv'} flex flex-col min-h-[297mm] shadow-lg print:shadow-none print:w-full border-t-8`} style={{ borderColor: primaryColor }}>
       {/* Header Créatif */}
       <header className="p-8 pb-4 flex justify-between items-center bg-slate-50 border-b border-slate-200">
         <div className="space-y-1 max-w-[70%]">
           <div className="flex items-center gap-2">
             <span className="text-xs uppercase font-extrabold tracking-widest px-2 py-0.5 rounded text-white" style={{ backgroundColor: primaryColor }}>
-              Curriculum Vitae
+              {cv.curriculumVitae}
             </span>
           </div>
           <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
@@ -77,7 +79,7 @@ export const CreativeEmerald: React.FC<TemplateProps> = ({ data }) => {
           {experiences && experiences.length > 0 && (
             <section>
               <h2 className="text-xs font-extrabold uppercase tracking-wider mb-3.5 flex items-center gap-2 pb-1 border-b-2" style={{ color: primaryColor, borderColor: primaryColor }}>
-                <span>Expériences Professionnelles</span>
+                <span>{cv.experience}</span>
               </h2>
               <div className="space-y-4">
                 {experiences.map((exp) => (
@@ -85,7 +87,7 @@ export const CreativeEmerald: React.FC<TemplateProps> = ({ data }) => {
                     <div className="flex justify-between items-baseline">
                       <h3 className="text-xs font-bold text-slate-900">{exp.role}</h3>
                       <span className="text-[11px] font-semibold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
-                        {exp.startDate} – {exp.current ? 'Présent' : exp.endDate}
+                        {exp.startDate} – {exp.current ? cv.present : exp.endDate}
                       </span>
                     </div>
                     <div className="text-[11px] font-semibold text-emerald-800 mb-1">
@@ -110,7 +112,7 @@ export const CreativeEmerald: React.FC<TemplateProps> = ({ data }) => {
           {education && education.length > 0 && (
             <section>
               <h2 className="text-xs font-extrabold uppercase tracking-wider mb-3 flex items-center gap-2 pb-1 border-b-2" style={{ color: primaryColor, borderColor: primaryColor }}>
-                <span>Formations & Diplômes</span>
+                <span>{cv.education}</span>
               </h2>
               <div className="space-y-3">
                 {education.map((edu) => (
@@ -137,7 +139,7 @@ export const CreativeEmerald: React.FC<TemplateProps> = ({ data }) => {
           {skills && skills.length > 0 && (
             <section className="bg-slate-50 p-3.5 rounded-lg border border-slate-100">
               <h3 className="text-xs font-bold uppercase tracking-wider mb-2.5 pb-1 border-b" style={{ color: primaryColor }}>
-                Compétences
+                {cv.skills}
               </h3>
               <div className="flex flex-wrap gap-1.5">
                 {skills.map((s, idx) => (
@@ -152,7 +154,7 @@ export const CreativeEmerald: React.FC<TemplateProps> = ({ data }) => {
           {softSkills && softSkills.length > 0 && (
             <section className="bg-slate-50 p-3.5 rounded-lg border border-slate-100">
               <h3 className="text-xs font-bold uppercase tracking-wider mb-2 pb-1 border-b" style={{ color: primaryColor }}>
-                Qualités
+                {cv.qualities}
               </h3>
               <ul className="space-y-1 text-xs text-slate-700">
                 {softSkills.map((s, idx) => (
@@ -168,7 +170,7 @@ export const CreativeEmerald: React.FC<TemplateProps> = ({ data }) => {
           {languages && languages.length > 0 && (
             <section className="bg-slate-50 p-3.5 rounded-lg border border-slate-100">
               <h3 className="text-xs font-bold uppercase tracking-wider mb-2 pb-1 border-b" style={{ color: primaryColor }}>
-                Langues
+                {cv.languages}
               </h3>
               <ul className="space-y-1.5 text-xs text-slate-700">
                 {languages.map((l, idx) => (
@@ -184,7 +186,7 @@ export const CreativeEmerald: React.FC<TemplateProps> = ({ data }) => {
           {interests && interests.length > 0 && (
             <section className="bg-slate-50 p-3.5 rounded-lg border border-slate-100">
               <h3 className="text-xs font-bold uppercase tracking-wider mb-1.5 pb-1 border-b" style={{ color: primaryColor }}>
-                Loisirs
+                {cv.hobbies}
               </h3>
               <p className="text-[11px] leading-relaxed text-slate-600">
                 {interests.join(' • ')}

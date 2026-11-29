@@ -1,17 +1,19 @@
 import React from 'react';
 import { ResumeData } from '../../../types/resume';
 import { Mail, Phone, MapPin, Globe, Linkedin, Car, Award } from 'lucide-react';
+import { useLanguage } from '../../../i18n/LanguageContext';
 
 interface TemplateProps {
   data: ResumeData;
 }
 
 export const ModernCobalt: React.FC<TemplateProps> = ({ data }) => {
+  const { cv, isRtl } = useLanguage();
   const { personalInfo, experiences, education, skills, softSkills, languages, interests, style } = data;
   const primaryColor = style.primaryColor || '#2563eb';
 
   return (
-    <div className={`a4-sheet bg-white text-slate-800 ${style.fontFamily === 'serif' ? 'font-serif-cv' : style.fontFamily === 'display' ? 'font-display-cv' : style.fontFamily === 'mono' ? 'font-mono-cv' : 'font-sans-cv'} flex flex-row min-h-[297mm] shadow-lg print:shadow-none print:w-full`}>
+    <div dir={isRtl ? 'rtl' : 'ltr'} className={`a4-sheet bg-white text-slate-800 ${style.fontFamily === 'serif' ? 'font-serif-cv' : style.fontFamily === 'display' ? 'font-display-cv' : style.fontFamily === 'mono' ? 'font-mono-cv' : 'font-sans-cv'} flex flex-row min-h-[297mm] shadow-lg print:shadow-none print:w-full`}>
       {/* Colonne latérale gauche (33%) */}
       <aside 
         className="w-[33%] p-6 text-white flex flex-col justify-between"
@@ -32,7 +34,7 @@ export const ModernCobalt: React.FC<TemplateProps> = ({ data }) => {
           {/* Coordonnées */}
           <div className="mb-6">
             <h3 className="text-xs uppercase tracking-wider font-bold text-white/80 border-b border-white/30 pb-1 mb-3">
-              Contact
+              {cv.contact}
             </h3>
             <ul className="space-y-2 text-xs text-white/90">
               {personalInfo.email && (
@@ -81,7 +83,7 @@ export const ModernCobalt: React.FC<TemplateProps> = ({ data }) => {
           {skills && skills.length > 0 && (
             <div className="mb-6">
               <h3 className="text-xs uppercase tracking-wider font-bold text-white/80 border-b border-white/30 pb-1 mb-2.5">
-                Compétences
+                {cv.skills}
               </h3>
               <div className="flex flex-wrap gap-1.5">
                 {skills.map((skill, index) => (
@@ -100,7 +102,7 @@ export const ModernCobalt: React.FC<TemplateProps> = ({ data }) => {
           {softSkills && softSkills.length > 0 && (
             <div className="mb-6">
               <h3 className="text-xs uppercase tracking-wider font-bold text-white/80 border-b border-white/30 pb-1 mb-2.5">
-                Atouts & Savoir-être
+                {cv.softSkillsHeading}
               </h3>
               <ul className="space-y-1 text-xs text-white/90">
                 {softSkills.map((soft, index) => (
@@ -117,7 +119,7 @@ export const ModernCobalt: React.FC<TemplateProps> = ({ data }) => {
           {languages && languages.length > 0 && (
             <div className="mb-6">
               <h3 className="text-xs uppercase tracking-wider font-bold text-white/80 border-b border-white/30 pb-1 mb-2.5">
-                Langues
+                {cv.languages}
               </h3>
               <ul className="space-y-2 text-xs text-white/90">
                 {languages.map((lang, index) => (
@@ -134,7 +136,7 @@ export const ModernCobalt: React.FC<TemplateProps> = ({ data }) => {
           {interests && interests.length > 0 && (
             <div className="mb-4">
               <h3 className="text-xs uppercase tracking-wider font-bold text-white/80 border-b border-white/30 pb-1 mb-2">
-                Centres d'intérêt
+                {cv.interests}
               </h3>
               <p className="text-[11px] leading-relaxed text-white/85">
                 {interests.join(' • ')}
@@ -171,7 +173,7 @@ export const ModernCobalt: React.FC<TemplateProps> = ({ data }) => {
                 className="text-xs font-bold uppercase tracking-wider mb-3 flex items-center gap-2 pb-1 border-b"
                 style={{ color: primaryColor, borderColor: '#e2e8f0' }}
               >
-                <span>Expérience professionnelle</span>
+                <span>{cv.experience}</span>
               </h2>
 
               <div className="space-y-4">
@@ -180,7 +182,7 @@ export const ModernCobalt: React.FC<TemplateProps> = ({ data }) => {
                     <div className="flex justify-between items-baseline">
                       <h3 className="text-xs font-bold text-slate-900">{exp.role}</h3>
                       <span className="text-[11px] font-medium text-slate-500">
-                        {exp.startDate} – {exp.current ? 'Présent' : exp.endDate}
+                        {exp.startDate} – {exp.current ? cv.present : exp.endDate}
                       </span>
                     </div>
                     <div className="text-[11px] font-semibold text-slate-600 mb-1">
@@ -211,7 +213,7 @@ export const ModernCobalt: React.FC<TemplateProps> = ({ data }) => {
                 className="text-xs font-bold uppercase tracking-wider mb-3 flex items-center gap-2 pb-1 border-b"
                 style={{ color: primaryColor, borderColor: '#e2e8f0' }}
               >
-                <span>Diplômes et Formations</span>
+                <span>{cv.education}</span>
               </h2>
 
               <div className="space-y-3">
@@ -243,7 +245,7 @@ export const ModernCobalt: React.FC<TemplateProps> = ({ data }) => {
                 style={{ color: primaryColor, borderColor: '#e2e8f0' }}
               >
                 <Award className="w-3.5 h-3.5" />
-                <span>Certifications</span>
+                <span>{cv.certifications}</span>
               </h2>
               <ul className="list-disc list-outside ml-3.5 space-y-0.5 text-[11px] text-slate-600">
                 {data.certifications.map((cert, cidx) => (

@@ -1,16 +1,18 @@
 import React from 'react';
 import { ResumeData } from '../../../types/resume';
+import { useLanguage } from '../../../i18n/LanguageContext';
 
 interface TemplateProps {
   data: ResumeData;
 }
 
 export const ClassicAts: React.FC<TemplateProps> = ({ data }) => {
+  const { cv, isRtl } = useLanguage();
   const { personalInfo, experiences, education, skills, softSkills, languages, interests, style } = data;
   const primaryColor = style.primaryColor || '#1e293b';
 
   return (
-    <div className={`a4-sheet bg-white text-slate-900 ${style.fontFamily === 'serif' ? 'font-serif-cv' : 'font-sans-cv'} p-9 flex flex-col justify-between min-h-[297mm] shadow-lg print:shadow-none print:w-full`}>
+    <div dir={isRtl ? 'rtl' : 'ltr'} className={`a4-sheet bg-white text-slate-900 ${style.fontFamily === 'serif' ? 'font-serif-cv' : 'font-sans-cv'} p-9 flex flex-col justify-between min-h-[297mm] shadow-lg print:shadow-none print:w-full`}>
       <div>
         {/* En-tête centré classique ATS */}
         <header className="text-center border-b pb-4 mb-4" style={{ borderColor: primaryColor }}>
@@ -34,7 +36,7 @@ export const ClassicAts: React.FC<TemplateProps> = ({ data }) => {
         {personalInfo.summary && (
           <section className="mb-4">
             <h2 className="text-xs font-bold uppercase tracking-wider pb-1 mb-1.5 border-b border-slate-300" style={{ color: primaryColor }}>
-              Profil Professionnel
+              {cv.professionalProfile}
             </h2>
             <p className="text-xs leading-relaxed text-slate-700">
               {personalInfo.summary}
@@ -46,15 +48,15 @@ export const ClassicAts: React.FC<TemplateProps> = ({ data }) => {
         {skills && skills.length > 0 && (
           <section className="mb-4">
             <h2 className="text-xs font-bold uppercase tracking-wider pb-1 mb-1.5 border-b border-slate-300" style={{ color: primaryColor }}>
-              Compétences Clés & Outils
+              {cv.keySkillsAndTools}
             </h2>
             <p className="text-xs text-slate-800 leading-snug">
-              <strong className="text-slate-900">Savoir-faire : </strong>
+              <strong className="text-slate-900">{cv.hardSkillsLabel} </strong>
               {skills.join(' • ')}
             </p>
             {softSkills && softSkills.length > 0 && (
               <p className="text-xs text-slate-700 mt-1 leading-snug">
-                <strong className="text-slate-900">Savoir-être : </strong>
+                <strong className="text-slate-900">{cv.softSkillsLabel} </strong>
                 {softSkills.join(' • ')}
               </p>
             )}
@@ -65,7 +67,7 @@ export const ClassicAts: React.FC<TemplateProps> = ({ data }) => {
         {experiences && experiences.length > 0 && (
           <section className="mb-4">
             <h2 className="text-xs font-bold uppercase tracking-wider pb-1 mb-2 border-b border-slate-300" style={{ color: primaryColor }}>
-              Expérience Professionnelle
+              {cv.experience}
             </h2>
             <div className="space-y-3.5">
               {experiences.map((exp) => (
@@ -73,7 +75,7 @@ export const ClassicAts: React.FC<TemplateProps> = ({ data }) => {
                   <div className="flex justify-between items-baseline font-bold text-xs text-slate-900">
                     <span>{exp.role}</span>
                     <span className="font-normal text-[11px] text-slate-600">
-                      {exp.startDate} – {exp.current ? 'Présent' : exp.endDate}
+                      {exp.startDate} – {exp.current ? cv.present : exp.endDate}
                     </span>
                   </div>
                   <div className="text-[11px] font-semibold text-slate-700 italic mb-1">
@@ -99,7 +101,7 @@ export const ClassicAts: React.FC<TemplateProps> = ({ data }) => {
         {education && education.length > 0 && (
           <section className="mb-4">
             <h2 className="text-xs font-bold uppercase tracking-wider pb-1 mb-2 border-b border-slate-300" style={{ color: primaryColor }}>
-              Formation & Diplômes
+              {cv.education}
             </h2>
             <div className="space-y-2">
               {education.map((edu) => (
@@ -123,7 +125,7 @@ export const ClassicAts: React.FC<TemplateProps> = ({ data }) => {
           {languages && languages.length > 0 && (
             <div>
               <h2 className="text-xs font-bold uppercase tracking-wider pb-1 mb-1.5 border-b border-slate-300" style={{ color: primaryColor }}>
-                Langues
+                {cv.languages}
               </h2>
               <ul className="text-xs text-slate-700 space-y-0.5">
                 {languages.map((l, idx) => (
@@ -138,7 +140,7 @@ export const ClassicAts: React.FC<TemplateProps> = ({ data }) => {
           {interests && interests.length > 0 && (
             <div>
               <h2 className="text-xs font-bold uppercase tracking-wider pb-1 mb-1.5 border-b border-slate-300" style={{ color: primaryColor }}>
-                Centres d'intérêt
+                {cv.interests}
               </h2>
               <p className="text-xs text-slate-700 leading-relaxed">
                 {interests.join(' • ')}

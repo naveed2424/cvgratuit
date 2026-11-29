@@ -235,7 +235,7 @@ export function buildComprehensiveDailyArticle(
     .replace(/(^-|-$)/g, '')
     .slice(0, 60) + `-${Date.now().toString().slice(-4)}`;
 
-  const siteUrl = 'https://cvgratuit.fr/blog/' + slug;
+  const siteUrl = 'https://cvgratuite.netlify.app/blog/' + slug;
   const socialSnippets = createSocialSnippets(title, primaryKw, siteUrl);
 
   return {

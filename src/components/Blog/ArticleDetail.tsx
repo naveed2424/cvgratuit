@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BlogPost, BlogCategory } from '../../types/blog';
 import { BLOG_CATEGORIES } from '../../data/blogData';
 import { AdSenseSlot } from './AdSenseSlot';
@@ -6,7 +6,8 @@ import {
   ArrowLeft, Clock, Calendar, Eye, ThumbsUp, 
   Share2, CheckCircle2, HelpCircle, ChevronDown, 
   ExternalLink, ArrowRight, Sparkles, BookOpen, 
-  Bookmark, Award, ShieldCheck, FileText, Check 
+  Bookmark, Award, ShieldCheck, FileText, Check,
+  Link2, Copy
 } from 'lucide-react';
 
 interface Props {
@@ -38,10 +39,106 @@ export const ArticleDetail: React.FC<Props> = ({
 }) => {
   const [likes, setLikes] = useState(article.likes);
   const [hasLiked, setHasLiked] = useState(false);
-  const [activeFaq, setActiveFaq] = useState<number | null>(null);
+  const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [copiedBacklink, setCopiedBacklink] = useState(false);
 
   const category = BLOG_CATEGORIES.find(c => c.id === article.categoryId);
+  const inContentImageSections = article.sections.filter(s => Boolean(s.image));
+  const totalInContentImages = inContentImageSections.length;
+  const totalArticleImages = 1 + totalInContentImages;
+
+  // Dynamic SEO Meta & Schema.org JSON-LD (BlogPosting + FAQPage + BreadcrumbList) for Google, LLMs & E-E-A-T
+  useEffect(() => {
+    const prevTitle = document.title;
+    document.title = article.metaTitle || article.title;
+
+    const metaDesc = document.querySelector('meta[name="description"]');
+    const prevDesc = metaDesc?.getAttribute('content') || '';
+    if (metaDesc && article.metaDescription) {
+      metaDesc.setAttribute('content', article.metaDescription);
+    }
+
+    const articleUrl = `https://cvgratuite.netlify.app/blog/${article.slug}`;
+    const schemaScriptId = 'article-structured-data-jsonld';
+    let scriptEl = document.getElementById(schemaScriptId) as HTMLScriptElement | null;
+    if (!scriptEl) {
+      scriptEl = document.createElement('script');
+      scriptEl.id = schemaScriptId;
+      scriptEl.type = 'application/ld+json';
+      document.head.appendChild(scriptEl);
+    }
+
+    const structuredData = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BlogPosting',
+          '@id': `${articleUrl}#article`,
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': articleUrl,
+          },
+          headline: article.title,
+          description: article.metaDescription,
+          image: [
+            article.featuredImage.url,
+            ...inContentImageSections.map(s => s.image!.url),
+          ],
+          inLanguage: 'fr-FR',
+          wordCount: article.wordCount,
+          keywords: [article.primaryKeyword, ...article.secondaryKeywords].join(', '),
+          articleSection: category?.name || article.categoryId,
+          author: {
+            '@type': 'Person',
+            name: article.author.name,
+            jobTitle: article.author.role,
+            description: article.author.credentials || article.author.role,
+          },
+          publisher: {
+            '@type': 'Organization',
+            name: 'CVGratuit.fr',
+            url: 'https://cvgratuite.netlify.app/',
+          },
+          datePublished: article.publishDate,
+          dateModified: article.lastUpdated,
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://cvgratuite.netlify.app/' },
+            { '@type': 'ListItem', position: 2, name: 'Blog Emploi & CV', item: 'https://cvgratuite.netlify.app/blog' },
+            { '@type': 'ListItem', position: 3, name: category?.name || article.categoryId, item: `https://cvgratuite.netlify.app/blog/${article.categoryId}` },
+            { '@type': 'ListItem', position: 4, name: article.title, item: articleUrl },
+          ],
+        },
+        ...(article.faqs.length > 0
+          ? [
+              {
+                '@type': 'FAQPage',
+                mainEntity: article.faqs.map(f => ({
+                  '@type': 'Question',
+                  name: f.question,
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: f.answer,
+                  },
+                })),
+              },
+            ]
+          : []),
+      ],
+    };
+
+    scriptEl.text = JSON.stringify(structuredData);
+
+    return () => {
+      document.title = prevTitle;
+      if (metaDesc && prevDesc) metaDesc.setAttribute('content', prevDesc);
+      const existing = document.getElementById(schemaScriptId);
+      if (existing) existing.remove();
+    };
+  }, [article, category]);
 
   const relatedArticles = allPosts
     .filter(p => p.id !== article.id && p.categoryId === article.categoryId)
@@ -153,7 +250,7 @@ export const ArticleDetail: React.FC<Props> = ({
             </h1>
 
             {/* Author Byline (E-E-A-T) */}
-            <div className="flex items-center justify-between pt-2">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
               <div className="flex items-center gap-3">
                 <img
                   src={article.author.avatar}
@@ -161,12 +258,23 @@ export const ArticleDetail: React.FC<Props> = ({
                   className="w-11 h-11 rounded-full object-cover border-2 border-amber-300 shadow-2xs"
                 />
                 <div>
-                  <h4 className="text-sm font-extrabold text-slate-900">
-                    {article.author.name}
-                  </h4>
+                  <div className="flex items-center gap-2">
+                    <h4 className="text-sm font-extrabold text-slate-900">
+                      {article.author.name}
+                    </h4>
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full">
+                      <ShieldCheck className="w-3 h-3" />
+                      E-E-A-T Vérifié
+                    </span>
+                  </div>
                   <p className="text-xs text-slate-500">
                     {article.author.role}
                   </p>
+                  {article.author.credentials && (
+                    <p className="text-[11px] text-slate-400 mt-0.5">
+                      {article.author.credentials}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -193,7 +301,7 @@ export const ArticleDetail: React.FC<Props> = ({
             </div>
           </div>
 
-          {/* Featured Hero Image (Image 1 of 5) with ALT Badge */}
+          {/* Featured Hero Image (Image 1 of N) with ALT Badge */}
           <div className="space-y-2">
             <div className="relative rounded-2xl overflow-hidden aspect-16/9 bg-slate-100 shadow-md border border-slate-200">
               <img
@@ -204,11 +312,27 @@ export const ArticleDetail: React.FC<Props> = ({
               <div className="absolute bottom-3 left-3 bg-slate-950/80 backdrop-blur-xs text-white text-[10px] px-2.5 py-1 rounded-md font-mono">
                 ALT : {article.featuredImage.alt.slice(0, 70)}...
               </div>
+              <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-xs text-slate-800 text-[10px] px-2 py-0.5 rounded font-bold">
+                Visuel 1/{totalArticleImages}
+              </div>
             </div>
             <p className="text-xs text-slate-500 italic text-center">
               {article.featuredImage.caption}
             </p>
           </div>
+
+          {/* LLM / AEO Direct Answer Snippet (Google AI Overviews, Perplexity, ChatGPT Search) */}
+          {article.llmDirectAnswer && (
+            <div className="p-5 bg-slate-900 text-white rounded-2xl border border-slate-800 shadow-sm space-y-2">
+              <div className="flex items-center gap-2 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+                <Sparkles className="w-4 h-4" />
+                <span>Réponse Directe & Synthèse Experte (AEO / GEO)</span>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-100 leading-relaxed font-medium">
+                {article.llmDirectAnswer}
+              </p>
+            </div>
+          )}
 
           {/* Key Takeaways Box (Points Clés à retenir) */}
           <div className="p-6 bg-gradient-to-r from-blue-50/90 via-amber-50/70 to-blue-50/90 rounded-2xl border-2 border-blue-200/80 shadow-xs space-y-3">
@@ -321,20 +445,21 @@ export const ArticleDetail: React.FC<Props> = ({
                   </div>
                 )}
 
-                {/* In-Content Image with ALT Badge (Images 2, 3, 4, 5) */}
+                {/* In-Content Image with ALT Badge */}
                 {section.image && (
                   <div className="space-y-2 pt-2">
                     <div className="relative rounded-2xl overflow-hidden aspect-16/10 bg-slate-100 shadow-sm border border-slate-200">
                       <img
                         src={section.image.url}
                         alt={section.image.alt}
+                        loading="lazy"
                         className="w-full h-full object-cover"
                       />
                       <div className="absolute bottom-3 left-3 bg-slate-950/80 backdrop-blur-xs text-white text-[10px] px-2.5 py-1 rounded-md font-mono">
                         ALT : {section.image.alt.slice(0, 65)}...
                       </div>
                       <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-xs text-slate-800 text-[10px] px-2 py-0.5 rounded font-bold">
-                        Visuel {sIndex + 1}/4 in-content
+                        Visuel {1 + inContentImageSections.findIndex(s => s.id === section.id) + 1}/{totalArticleImages}
                       </div>
                     </div>
                     <p className="text-xs text-slate-500 italic text-center">
@@ -445,6 +570,49 @@ export const ArticleDetail: React.FC<Props> = ({
               ))}
             </div>
           </section>
+
+          {/* Backlink Citation & Traffic Acquisition Box */}
+          {article.backlinkKit && (
+            <section className="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                  <Link2 className="w-4 h-4 text-blue-600" />
+                  <span>Citer Cet Article (Backlink & Source Officielle)</span>
+                </div>
+                {onOpenSocialKit && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenSocialKit(article)}
+                    className="px-3 py-1 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-lg text-[11px] font-bold transition cursor-pointer"
+                  >
+                    Ouvrir le Kit Trafic & Backlinks
+                  </button>
+                )}
+              </div>
+              <p className="text-xs text-slate-600">
+                Vous rédigez un dossier RH, une newsletter ou un article sur l'emploi en France ? Citez cette étude avec le code HTML prêt à copier :
+              </p>
+              <div className="flex items-center gap-2">
+                <code className="flex-1 p-2.5 bg-white border border-slate-300 rounded-xl text-[11px] font-mono text-slate-700 truncate">
+                  {article.backlinkKit.embeddableCitationHtml}
+                </code>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (navigator.clipboard) {
+                      navigator.clipboard.writeText(article.backlinkKit!.embeddableCitationHtml);
+                      setCopiedBacklink(true);
+                      setTimeout(() => setCopiedBacklink(false), 2000);
+                    }
+                  }}
+                  className="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 shrink-0"
+                >
+                  {copiedBacklink ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copiedBacklink ? 'Copié' : 'Copier'}</span>
+                </button>
+              </div>
+            </section>
+          )}
 
           {/* Conclusion & Actionable CTA */}
           <section id="section-conclusion" className="p-6 sm:p-8 bg-gradient-to-r from-blue-600 to-indigo-700 text-white rounded-3xl shadow-xl space-y-4">

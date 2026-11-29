@@ -1,7 +1,8 @@
 import React from 'react';
-import { StyleOptions, TemplateId, FontFamily } from '../../types/resume';
+import { StyleOptions } from '../../types/resume';
 import { TEMPLATES, COLOR_PALETTES, FONT_OPTIONS } from '../../data/templates';
 import { Palette, Check, Type, Layout } from 'lucide-react';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 interface Props {
   style: StyleOptions;
@@ -9,15 +10,18 @@ interface Props {
 }
 
 export const StyleCustomizer: React.FC<Props> = ({ style, onChange }) => {
+  const { ui } = useLanguage();
+  const st = ui.editor.styleSection;
+
   return (
     <div className="space-y-6">
       <div>
         <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
           <Palette className="w-5 h-5 text-blue-600" />
-          <span>Personnalisation du style & Modèles</span>
+          <span>{st.heading}</span>
         </h2>
         <p className="text-xs text-slate-500 mt-0.5">
-          Sélectionnez un modèle de CV, votre couleur dominante et la typographie souhaitée.
+          {st.subheading}
         </p>
       </div>
 
@@ -25,7 +29,7 @@ export const StyleCustomizer: React.FC<Props> = ({ style, onChange }) => {
       <div className="space-y-3">
         <label className="block text-xs font-bold text-slate-800 flex items-center gap-1.5">
           <Layout className="w-4 h-4 text-blue-600" />
-          <span>Modèles professionnels de CV (100% gratuits)</span>
+          <span>{st.templatesLabel}</span>
         </label>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -57,7 +61,7 @@ export const StyleCustomizer: React.FC<Props> = ({ style, onChange }) => {
                 <div className="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
                     <span className={`w-3 h-3 rounded-full ${tmpl.previewBg}`}></span>
-                    <span className="text-[10px] text-slate-400">Recommandé pour : {tmpl.recommendedFor[0]}</span>
+                    <span className="text-[10px] text-slate-400">{st.recommendedFor} {tmpl.recommendedFor[0]}</span>
                   </div>
                   {isSelected && (
                     <span className="w-4 h-4 rounded-full bg-blue-600 text-white flex items-center justify-center">
@@ -74,7 +78,7 @@ export const StyleCustomizer: React.FC<Props> = ({ style, onChange }) => {
       {/* Palette de Couleurs */}
       <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-3 shadow-2xs">
         <label className="block text-xs font-bold text-slate-800">
-          Couleur principale d'accentuation
+          {st.colorsLabel}
         </label>
 
         <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
@@ -86,7 +90,7 @@ export const StyleCustomizer: React.FC<Props> = ({ style, onChange }) => {
                 key={color.hex}
                 type="button"
                 onClick={() => onChange({ ...style, primaryColor: color.hex, accentLight: color.light })}
-                className={`flex flex-col items-center gap-1.5 p-2 rounded-lg border transition ${
+                className={`flex flex-col items-center gap-1.5 p-2 rounded-lg border transition cursor-pointer ${
                   isSelected ? 'border-slate-900 bg-slate-50 ring-2 ring-blue-500/30' : 'border-slate-200 hover:bg-slate-50'
                 }`}
                 title={color.name}
@@ -110,7 +114,7 @@ export const StyleCustomizer: React.FC<Props> = ({ style, onChange }) => {
       <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-3 shadow-2xs">
         <label className="block text-xs font-bold text-slate-800 flex items-center gap-1.5">
           <Type className="w-4 h-4 text-blue-600" />
-          <span>Police de caractères</span>
+          <span>{st.fontsLabel}</span>
         </label>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">

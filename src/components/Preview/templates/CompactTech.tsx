@@ -1,17 +1,19 @@
 import React from 'react';
 import { ResumeData } from '../../../types/resume';
 import { Mail, Phone, MapPin, Globe, Linkedin, Terminal, Code2 } from 'lucide-react';
+import { useLanguage } from '../../../i18n/LanguageContext';
 
 interface TemplateProps {
   data: ResumeData;
 }
 
 export const CompactTech: React.FC<TemplateProps> = ({ data }) => {
+  const { cv, isRtl } = useLanguage();
   const { personalInfo, experiences, education, skills, softSkills, languages, interests, style } = data;
   const primaryColor = style.primaryColor || '#4338ca';
 
   return (
-    <div className={`a4-sheet bg-white text-slate-800 ${style.fontFamily === 'mono' ? 'font-mono-cv' : 'font-sans-cv'} p-7 flex flex-col justify-between min-h-[297mm] shadow-lg print:shadow-none print:w-full`}>
+    <div dir={isRtl ? 'rtl' : 'ltr'} className={`a4-sheet bg-white text-slate-800 ${style.fontFamily === 'mono' ? 'font-mono-cv' : 'font-sans-cv'} p-7 flex flex-col justify-between min-h-[297mm] shadow-lg print:shadow-none print:w-full`}>
       <div>
         {/* Header Tech */}
         <header className="border-b-2 pb-4 mb-4 flex justify-between items-center" style={{ borderColor: primaryColor }}>
@@ -76,7 +78,7 @@ export const CompactTech: React.FC<TemplateProps> = ({ data }) => {
           <div className="mb-4 p-2.5 bg-indigo-50/50 rounded border border-indigo-100">
             <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-900 mb-1.5">
               <Code2 className="w-3.5 h-3.5 text-indigo-600" />
-              <span>Stack Technique & Outils</span>
+              <span>{cv.techStackAndTools}</span>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {skills.map((s, idx) => (
@@ -94,7 +96,7 @@ export const CompactTech: React.FC<TemplateProps> = ({ data }) => {
             {experiences && experiences.length > 0 && (
               <section>
                 <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-900 border-b pb-1 mb-2.5" style={{ borderColor: primaryColor }}>
-                  Expériences Professionnelles & Projets
+                  {cv.experienceAndProjects}
                 </h2>
                 <div className="space-y-3">
                   {experiences.map((exp) => (
@@ -102,7 +104,7 @@ export const CompactTech: React.FC<TemplateProps> = ({ data }) => {
                       <div className="flex justify-between items-baseline">
                         <span className="text-xs font-bold text-slate-900">{exp.role}</span>
                         <span className="text-[10px] font-mono text-slate-500">
-                          {exp.startDate} – {exp.current ? 'Présent' : exp.endDate}
+                          {exp.startDate} – {exp.current ? cv.present : exp.endDate}
                         </span>
                       </div>
                       <div className="text-[10.5px] font-semibold text-indigo-800 mb-1">
@@ -129,7 +131,7 @@ export const CompactTech: React.FC<TemplateProps> = ({ data }) => {
             {education && education.length > 0 && (
               <section>
                 <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-900 border-b pb-1 mb-2" style={{ borderColor: primaryColor }}>
-                  Formation
+                  {cv.educationShort}
                 </h2>
                 <div className="space-y-2">
                   {education.map((edu) => (
@@ -146,7 +148,7 @@ export const CompactTech: React.FC<TemplateProps> = ({ data }) => {
             {softSkills && softSkills.length > 0 && (
               <section>
                 <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-900 border-b pb-1 mb-1.5" style={{ borderColor: primaryColor }}>
-                  Méthodologies
+                  {cv.methodologies}
                 </h2>
                 <ul className="space-y-0.5 text-[10.5px] text-slate-600">
                   {softSkills.map((s, idx) => (
@@ -162,7 +164,7 @@ export const CompactTech: React.FC<TemplateProps> = ({ data }) => {
             {languages && languages.length > 0 && (
               <section>
                 <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-900 border-b pb-1 mb-1.5" style={{ borderColor: primaryColor }}>
-                  Langues
+                  {cv.languages}
                 </h2>
                 <ul className="space-y-1 text-[10.5px] text-slate-700">
                   {languages.map((l, idx) => (
@@ -178,7 +180,7 @@ export const CompactTech: React.FC<TemplateProps> = ({ data }) => {
             {interests && interests.length > 0 && (
               <section>
                 <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-900 border-b pb-1 mb-1" style={{ borderColor: primaryColor }}>
-                  Passions
+                  {cv.passions}
                 </h2>
                 <p className="text-[10px] text-slate-600 leading-snug">
                   {interests.join(' • ')}

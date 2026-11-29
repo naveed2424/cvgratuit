@@ -115,7 +115,7 @@ export const PrivacyPage: React.FC<Props> = ({ onBackToHome, onOpenBlog, onStart
                 Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi « Informatique et Libertés », vous disposez d'un droit permanent d'accès, d'opposition, de rectification et de suppression totale de vos données.
               </p>
               <p>
-                Puisque vos données de CV sont stockées localement sur votre appareil, vous pouvez les effacer instantanément et définitivement à tout moment en vidant simplement le cache et les données de navigation de votre navigateur pour le domaine <code>cvgratuit.fr</code>.
+                Puisque vos données de CV sont stockées localement sur votre appareil, vous pouvez les effacer instantanément et définitivement à tout moment en vidant simplement le cache et les données de navigation de votre navigateur pour le domaine <code>cvgratuite.netlify.app</code>.
               </p>
             </section>
 

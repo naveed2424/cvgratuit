@@ -34,7 +34,7 @@ export const ARTICLE_FAIRE_UN_CV_GRATUIT: BlogPost = {
   socialSnippets: createSocialSnippets(
     "Comment Faire un CV Gratuit en Ligne en 2026 : Le Guide Ultime Sans Inscription",
     "faire un cv gratuit",
-    "https://cvgratuit.fr/blog/comment-faire-un-cv-gratuit-en-ligne-sans-abonnement-guide-2026"
+    "https://cvgratuite.netlify.app/blog/comment-faire-un-cv-gratuit-en-ligne-sans-abonnement-guide-2026"
   ),
   featuredImage: {
     url: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=1200&auto=format&fit=crop&q=80',
@@ -271,7 +271,7 @@ export const ARTICLE_MODELES_CV_GRATUITS: BlogPost = {
   socialSnippets: createSocialSnippets(
     "Modèles de CV Gratuits 2026 : Les 10 Formats Validés par les Recruteurs Français",
     "modèle de cv gratuit à télécharger",
-    "https://cvgratuit.fr/blog/modeles-cv-gratuits-telecharger-valides-recruteurs-2026"
+    "https://cvgratuite.netlify.app/blog/modeles-cv-gratuits-telecharger-valides-recruteurs-2026"
   ),
   featuredImage: {
     url: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1200&auto=format&fit=crop&q=80',

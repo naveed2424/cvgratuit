@@ -9,9 +9,12 @@ import {
   Calendar, Sparkles, CheckCircle2, Clock, 
   TrendingUp, ArrowRight, Share2, FileText, 
   Zap, Search, RefreshCw, Layers, Bell, Download,
-  Copy, ShieldCheck, Check
+  Copy, ShieldCheck, Check, Bot
 } from 'lucide-react';
 import { REGISTERED_MASTER_PROMPT, MASTER_PROMPT_METADATA } from '../../data/masterPrompt';
+import { LongTailToolAgentPanel } from './LongTailToolAgentPanel';
+import { generateSitemapXml } from '../../utils/sitemap';
+import { persistAndLogSitemap } from '../../utils/seo';
 
 interface Props {
   posts: BlogPost[];
@@ -34,6 +37,7 @@ export const DailySchedulerDashboard: React.FC<Props> = ({
   const [downloadSuccess, setDownloadSuccess] = useState<string | null>(null);
   const [showMasterPrompt, setShowMasterPrompt] = useState(false);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
+  const [activeTab, setActiveTab] = useState<'scheduler' | 'agent'>('agent');
 
   const todayStr = getFrenchDateString(new Date());
   const todayPost = posts.find(p => p.publishDate === todayStr || p.publishDate === "Aujourd'hui") || posts[0];
@@ -65,15 +69,15 @@ export const DailySchedulerDashboard: React.FC<Props> = ({
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <title>CVGratuit.fr - Le Mag Emploi &amp; Recrutement</title>
-  <link>https://cvgratuit.fr/blog</link>
+  <link>https://cvgratuite.netlify.app/blog</link>
   <description>Flux quotidien d'articles SEO sur le recrutement, les CV et les salaires en France.</description>
   <language>fr-FR</language>
   <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
   ${posts.map(p => `
   <item>
     <title><![CDATA[${p.title}]]></title>
-    <link>https://cvgratuit.fr/blog/${p.slug}</link>
-    <guid>https://cvgratuit.fr/blog/${p.slug}</guid>
+    <link>https://cvgratuite.netlify.app/blog/${p.slug}</link>
+    <guid>https://cvgratuite.netlify.app/blog/${p.slug}</guid>
     <pubDate>${new Date().toUTCString()}</pubDate>
     <description><![CDATA[${p.metaDescription}]]></description>
     <category>${p.categoryId}</category>
@@ -93,26 +97,8 @@ export const DailySchedulerDashboard: React.FC<Props> = ({
   };
 
   const handleDownloadSitemap = () => {
-    const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://cvgratuit.fr/</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://cvgratuit.fr/blog</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  ${posts.map(p => `
-  <url>
-    <loc>https://cvgratuit.fr/blog/${p.slug}</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>`).join('\n')}
-</urlset>`;
+    persistAndLogSitemap(posts);
+    const sitemapXml = generateSitemapXml(posts);
 
     const blob = new Blob([sitemapXml], { type: 'application/xml' });
     const url = URL.createObjectURL(blob);
@@ -121,7 +107,7 @@ export const DailySchedulerDashboard: React.FC<Props> = ({
     a.download = 'sitemap.xml';
     a.click();
     URL.revokeObjectURL(url);
-    setDownloadSuccess('Sitemap XML exporté pour Google Search Console !');
+    setDownloadSuccess('Sitemap XML (routes + 12 langues + 48 articles) régénéré et exporté !');
     setTimeout(() => setDownloadSuccess(null), 3000);
   };
 
@@ -155,8 +141,45 @@ export const DailySchedulerDashboard: React.FC<Props> = ({
           </button>
         </div>
 
+        {/* Navigation Tabs */}
+        <div className="px-6 pt-3 pb-0 bg-slate-50 border-b border-slate-200 flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setActiveTab('agent')}
+            className={`px-4 py-2.5 text-xs font-bold border-b-2 transition cursor-pointer flex items-center gap-1.5 ${
+              activeTab === 'agent'
+                ? 'border-blue-600 text-blue-700 bg-white rounded-t-xl'
+                : 'border-transparent text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <Bot className="w-3.5 h-3.5 text-blue-600" />
+            <span>Agent Longue Traîne & Outils IA</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('scheduler')}
+            className={`px-4 py-2.5 text-xs font-bold border-b-2 transition cursor-pointer flex items-center gap-1.5 ${
+              activeTab === 'scheduler'
+                ? 'border-blue-600 text-blue-700 bg-white rounded-t-xl'
+                : 'border-transparent text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <Calendar className="w-3.5 h-3.5 text-indigo-600" />
+            <span>Régie & Planification 30 Jours</span>
+          </button>
+        </div>
+
         {/* Modal Body */}
         <div className="p-6 overflow-y-auto flex-1 space-y-6">
+          {activeTab === 'agent' ? (
+            <LongTailToolAgentPanel
+              posts={posts}
+              onSelectArticle={onSelectArticle}
+              onPublishArticle={onPublishArticle}
+              onCloseDashboard={onClose}
+            />
+          ) : (
+            <>
           {/* Status banner */}
           <div className="p-4 bg-gradient-to-r from-emerald-50 via-teal-50 to-blue-50 border border-emerald-200 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="space-y-1 text-center sm:text-left">
@@ -392,6 +415,8 @@ export const DailySchedulerDashboard: React.FC<Props> = ({
               })}
             </div>
           </div>
+            </>
+          )}
         </div>
 
         {/* Footer */}

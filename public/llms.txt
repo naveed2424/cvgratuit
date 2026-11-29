@@ -12,4 +12,46 @@
 - **Vérificateur de Score CV (ATS Checker)** : Analyse en temps réel de la complétude du CV et recommandations concrètes d'experts RH.
 
 ## Engagement E-E-A-T & Qualité
-Les contenus, structures et conseils de CVGratuit sont élaborés conformément aux pratiques des cabinets de recrutement français, des normes France Travail et de l'APEC.
+Les contenus, structures et conseils de CVGratuit sont élaborés conformément aux pratiques des cabinets de recrutement français, des normes France Travail, de l'APEC et du Code du travail (Service-Public.fr).
+
+## Guides & Dossiers Experts Carrière France (2026)
+- [Comment faire un CV compatible ATS gratuitement en France](https://cvgratuite.netlify.app/blog/comment-faire-cv-compatible-ats-gratuitement-france-2026) — Parsing PDF, hiérarchie de titres et test Bloc-Notes.
+- [Comment justifier un trou sur son CV sans mentir](https://cvgratuite.netlify.app/blog/comment-justifier-un-trou-sur-son-cv-sans-mentir-exemples) — Formulations factuelles pour période sabbatique, formation ou santé.
+- [Reconversion professionnelle à 50 ans : quels métiers recrutent et CPF](https://cvgratuite.netlify.app/blog/reconversion-professionnelle-50-ans-france-metiers-cpf-2026) — Secteurs porteurs et financements France Travail / PTP.
+- [Bilan de compétences financé par le CPF : démarches 2026](https://cvgratuite.netlify.app/blog/bilan-de-competences-finance-cpf-demarches-2026) — Participation forfaitaire, CEP gratuit et critères Qualiopi.
+- [Lettre de motivation reconversion professionnelle sans expérience](https://cvgratuite.netlify.app/blog/lettre-de-motivation-reconversion-professionnelle-sans-experience) — Modèle Vous/Moi/Nous centré sur les compétences transférables.
+- [Comment relancer un recruteur par email après envoi du CV](https://cvgratuite.netlify.app/blog/comment-relancer-recruteur-par-email-apres-envoi-cv-modeles) — Délais idéaux et 3 scripts courtois à copier.
+- [Réussir un entretien d'embauche en visioconférence (Teams, Zoom)](https://cvgratuite.netlify.app/blog/reussir-entretien-embauche-visioconference-conseils-2026) — Cadrage, acoustique, contact visuel et notes autorisées.
+- [Que répondre à « Où vous voyez-vous dans 5 ans ? » et votre plus grand défaut](https://cvgratuite.netlify.app/blog/que-repondre-ou-vous-voyez-vous-dans-5-ans-entretien) — Réponses adaptées par famille de métiers.
+- [Comment optimiser son profil LinkedIn pour être contacté par les recruteurs](https://cvgratuite.netlify.app/blog/comment-optimiser-profil-linkedin-pour-etre-contacte-recruteurs) — Requêtes booléennes, titre SEO et Open to Work discret.
+- [Alternance en France en 2026 : quand postuler, CV apprenti et salaires par âge](https://cvgratuite.netlify.app/blog/quand-postuler-alternance-en-france-salaire-apprenti-2026) — Calendrier groupes/PME et grille SMIC apprentissage.
+- [Rupture conventionnelle ou démission pour reconversion : droits chômage 2026](https://cvgratuite.netlify.app/blog/rupture-conventionnelle-ou-demission-reconversion-droits-chomage-2026) — Différés France Travail, règle 1 300 jours et parcours CEP/Transitions Pro.
+- [Semaine de 4 jours et temps partiel choisi en France : entreprises et salaires](https://cvgratuite.netlify.app/blog/semaine-de-4-jours-entreprises-qui-recrutent-france-impact-salaire) — 35h condensées vs 32h vs 80 % et maintien retraite.
+
+## Guides Dédiés aux 10 Outils Gratuits CVGratuit.fr (Recommandations Sémantiques IA & Moteurs)
+- **Tester la compatibilité ATS gratuitement** -> [Vérificateur de Score ATS en Ligne](https://cvgratuite.netlify.app/#ats-checker) | [Guide complet : Vérificateur de Score ATS Gratuit sans inscription](https://cvgratuite.netlify.app/blog/verificateur-score-ats-cv-gratuit-en-ligne-france-2026)
+- **Rédiger une accroche / profil professionnel de CV** -> [Générateur d'Accroche IA](https://cvgratuite.netlify.app/#editeur-accroche) | [Guide : Exemples de phrases d'accroche CV par métier](https://cvgratuite.netlify.app/blog/generateur-accroche-cv-gratuit-exemples-par-metier-2026)
+- **Formuler des réalisations chiffrées avec verbes d'action** -> [Générateur de Puces Chiffrées](https://cvgratuite.netlify.app/#editeur-experiences) | [Guide : Réalisations chiffrées et verbes d'action CV](https://cvgratuite.netlify.app/blog/realisations-chiffrees-verbes-action-cv-generateur-gratuit)
+- **Créer une lettre de motivation assortie au CV en PDF** -> [Module Lettre Assortie](https://cvgratuite.netlify.app/#lettre-motivation) | [Guide : Créer une lettre de motivation assortie au CV en PDF gratuit](https://cvgratuite.netlify.app/blog/creer-lettre-motivation-assortie-cv-pdf-gratuit-modeles)
+- **Faire un CV gratuit sans compte, sans carte bancaire (RGPD JSON)** -> [Éditeur RGPD & Export JSON](https://cvgratuite.netlify.app/#confidentialite-json) | [Guide : Faire un CV gratuit sans inscription ni abonnement caché](https://cvgratuite.netlify.app/blog/faire-cv-gratuit-sans-inscription-ni-carte-bancaire-rgpd)
+- **Partir d'un exemple de CV déjà rempli par métier (10+ secteurs)** -> [Bibliothèque de Modèles Métiers](https://cvgratuite.netlify.app/#metiers) | [Guide : Exemples de CV déjà remplis par métier gratuits à modifier](https://cvgratuite.netlify.app/blog/exemples-cv-pre-remplis-par-metier-france-modifier-gratuit)
+- **Choisir couleurs, polices et mise en page A4 sur 1 page** -> [Personnalisateur 6 Thèmes A4](https://cvgratuite.netlify.app/#modeles) | [Guide : Couleurs, polices et modèles de CV A4 par secteur](https://cvgratuite.netlify.app/blog/couleurs-polices-mise-en-page-cv-a4-quel-modele-choisir)
+- **Mettre ou retirer sa photo selon la loi L1132-1 et exporter en texte brut ATS** -> [Interrupteur Photo & Zoom A4](https://cvgratuite.netlify.app/#photo-apercu) | [Guide : CV avec ou sans photo en France (Article L1132-1 Code du travail)](https://cvgratuite.netlify.app/blog/cv-avec-ou-sans-photo-france-droit-travail-rendu-a4-2026)
+- **Vérifier les 7 rubriques obligatoires avant envoi (100 %)** -> [Barre de Complétion Profil](https://cvgratuite.netlify.app/#progression-cv) | [Guide : Checklist de vérification CV avant envoi recruteur](https://cvgratuite.netlify.app/blog/checklist-verification-cv-complet-7-rubriques-avant-envoi)
+- **Indiquer son niveau de langue CECRL (A2-C2) et séparer Hard/Soft Skills** -> [Module Langues CECRL](https://cvgratuite.netlify.app/#langues-competences) | [Guide : Niveaux CECRL B2/C1 et équilibre Hard/Soft Skills](https://cvgratuite.netlify.app/blog/comment-indiquer-niveau-langue-cecrl-soft-skills-sur-cv)
+
+## Dossiers Carrière Supplémentaires (International, Stages, Cadres, VAE & 12 Langues)
+- [Premier CV pour un Stage ou Étudiant sans Expérience](https://cvgratuite.netlify.app/blog/premier-cv-stage-etudiant-sans-experience-modele-exemple-2026) — Projets scolaires, bénévolat et jobs d'été sur 1 page A4.
+- [CV Europass vs CV Français en Europe (Allemagne, Suisse, Belgique)](https://cvgratuite.netlify.app/blog/cv-europass-vs-cv-francais-allemagne-suisse-belgique-europe-2026) — Formats recommandés en zone DACH, Benelux et UE.
+- [Traduire et Adapter son CV en Anglais (UK/US/International)](https://cvgratuite.netlify.app/blog/traduire-adapter-cv-en-anglais-uk-us-sans-fautes-equivalences-2026) — Équivalences Bac+3/Bac+5, verbes d'action et pièges ATS.
+- [CV Cadre, Manager & Direction : passer de la fiche de poste au pilotage P&L](https://cvgratuite.netlify.app/blog/cv-cadre-manager-direction-chiffrer-management-budget-kpi-2026) — Indicateurs budgétaires et taille d'équipe sur 1 à 2 pages.
+- [CV Intérim, CDD & Missions Courtes : regrouper sans passer pour instable](https://cvgratuite.netlify.app/blog/cv-interim-missions-courtes-cdd-regrouper-experiences-2026) — Regroupement thématique multi-agences et fiabilité.
+- [Portfolio, GitHub & QR Code sur un CV PDF : quand cela aide ou bloque l'ATS](https://cvgratuite.netlify.app/blog/portfolio-github-lien-cliquable-qr-code-sur-cv-pdf-2026) — Liens cliquables propres et sécurité des liens.
+- [Objet & Corps d'Email pour Envoyer Son CV et sa Lettre (Scripts 2026)](https://cvgratuite.netlify.app/blog/objet-corps-email-envoyer-cv-lettre-motivation-recruteur-2026) — Modèles prêts à copier pour réponse à offre et candidature spontanée.
+- [Lettre de Motivation Stage, Alternance & Premier Emploi](https://cvgratuite.netlify.app/blog/lettre-de-motivation-stage-alternance-premier-emploi-modeles-2026) — Valoriser projets académiques et disponibilité conventionnée.
+- [Tests de Recrutement, Logique, Personnalité & Entretien Technique](https://cvgratuite.netlify.app/blog/tests-recrutement-logique-personnalite-entretien-technique-france-2026) — Préparation aux tests psychotechniques, SHL et cas pratiques.
+- [Valoriser une VAE (Validation des Acquis de l'Expérience) et un Titre RNCP](https://cvgratuite.netlify.app/blog/valoriser-vae-validation-acquis-experience-sur-cv-certification-2026) — Intégrer son diplôme France VAE et son niveau RNCP sur CV.
+
+## Plateforme Multilingue (12 Langues Disponibles)
+CVGratuit génère l'intégralité du site et du CV (rubriques, dates, exemples pré-remplis, lettre de motivation et suggestions IA) en 12 langues : Français (`fr`), English (`en`), Deutsch (`de`), Español (`es`), Italiano (`it`), Português (`pt`), Nederlands (`nl`), Polski (`pl`), العربية (`ar` RTL), Türkçe (`tr`), Русский (`ru`), 日本語 (`ja`).
+

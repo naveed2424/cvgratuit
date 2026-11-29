@@ -7,6 +7,7 @@ import { CreativeEmerald } from './templates/CreativeEmerald';
 import { CompactTech } from './templates/CompactTech';
 import { ClassicAts } from './templates/ClassicAts';
 import { Download, ZoomIn, ZoomOut, RotateCcw, Share2, Check, FileText, Sparkles } from 'lucide-react';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 interface ResumePreviewProps {
   data: ResumeData;
@@ -15,6 +16,7 @@ interface ResumePreviewProps {
 }
 
 export const ResumePreview: React.FC<ResumePreviewProps> = ({ data, onOpenAtsScore, atsScore = 88 }) => {
+  const { ui, cv } = useLanguage();
   const [zoom, setZoom] = useState<number>(85); // Default 85% for nice screen fit
   const [copied, setCopied] = useState<boolean>(false);
 
@@ -26,18 +28,18 @@ export const ResumePreview: React.FC<ResumePreviewProps> = ({ data, onOpenAtsSco
     const text = `
 ${data.personalInfo.firstName} ${data.personalInfo.lastName}
 ${data.personalInfo.title}
-Email: ${data.personalInfo.email} | Tél: ${data.personalInfo.phone} | Ville: ${data.personalInfo.city}
+${cv.emailLabel}: ${data.personalInfo.email} | ${cv.phoneLabel}: ${data.personalInfo.phone} | ${cv.cityLabel}: ${data.personalInfo.city}
 
-PROFIL:
+${cv.profile.toUpperCase()}:
 ${data.personalInfo.summary}
 
-EXPÉRIENCES:
-${data.experiences.map(e => `• ${e.role} chez ${e.company} (${e.startDate} - ${e.current ? 'Présent' : e.endDate})\n  ${e.highlights.join('\n  ')}`).join('\n\n')}
+${cv.experience.toUpperCase()}:
+${data.experiences.map(e => `• ${e.role} (${e.company}, ${e.startDate} - ${e.current ? cv.present : e.endDate})\n  ${e.highlights.join('\n  ')}`).join('\n\n')}
 
-FORMATIONS:
+${cv.education.toUpperCase()}:
 ${data.education.map(ed => `• ${ed.degree} - ${ed.institution} (${ed.year})`).join('\n')}
 
-COMPÉTENCES:
+${cv.skills.toUpperCase()}:
 ${data.skills.join(', ')}
     `.trim();
 
@@ -76,7 +78,7 @@ ${data.skills.join(', ')}
           title="Cliquez pour voir l'audit détaillé ATS"
         >
           <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-          <span>Score ATS : <strong>{atsScore}/100</strong></span>
+          <span>{ui.editor.atsScore} : <strong>{atsScore}/100</strong></span>
         </button>
 
         {/* Zoom Controls */}
@@ -84,7 +86,7 @@ ${data.skills.join(', ')}
           <button
             onClick={() => setZoom(Math.max(50, zoom - 10))}
             className="p-1 rounded text-slate-600 hover:bg-white hover:text-slate-900 transition"
-            title="Zoom arrière"
+            title={ui.editor.preview.zoomOut}
           >
             <ZoomOut className="w-3.5 h-3.5" />
           </button>
@@ -94,14 +96,14 @@ ${data.skills.join(', ')}
           <button
             onClick={() => setZoom(Math.min(130, zoom + 10))}
             className="p-1 rounded text-slate-600 hover:bg-white hover:text-slate-900 transition"
-            title="Zoom avant"
+            title={ui.editor.preview.zoomIn}
           >
             <ZoomIn className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={() => setZoom(85)}
             className="p-1 rounded text-slate-500 hover:bg-white hover:text-slate-900 transition ml-1"
-            title="Réinitialiser le zoom"
+            title={ui.editor.preview.resetZoom}
           >
             <RotateCcw className="w-3 h-3" />
           </button>
@@ -112,19 +114,19 @@ ${data.skills.join(', ')}
           <button
             onClick={handleCopyText}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition"
-            title="Copier le texte complet du CV"
+            title={ui.editor.preview.copyText}
           >
             {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <FileText className="w-3.5 h-3.5" />}
-            <span>{copied ? 'Copié !' : 'Copier texte'}</span>
+            <span>{copied ? ui.editor.preview.copied : ui.editor.preview.copyText}</span>
           </button>
 
           <button
             onClick={handlePrint}
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm hover:shadow transition cursor-pointer"
-            title="Télécharger votre CV au format PDF standard A4"
+            title={ui.editor.preview.downloadPdf}
           >
             <Download className="w-3.5 h-3.5" />
-            <span>Télécharger en PDF (Gratuit)</span>
+            <span>{ui.editor.preview.downloadPdf}</span>
           </button>
         </div>
       </div>

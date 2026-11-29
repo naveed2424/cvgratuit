@@ -1,3 +1,40 @@
+# CVGratuit - Directives d'indexation Moteurs de Recherche & IA
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: Yandex
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 User-agent: *
 Allow: /
-Sitemap: https://cvgratuit.fr/sitemap.xml
+Disallow: /api/
+
+Sitemap: https://cvgratuite.netlify.app/sitemap.xml
+Host: https://cvgratuite.netlify.app

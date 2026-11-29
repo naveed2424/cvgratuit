@@ -1,17 +1,19 @@
 import React from 'react';
 import { ResumeData } from '../../../types/resume';
 import { Mail, Phone, MapPin, Globe, Linkedin } from 'lucide-react';
+import { useLanguage } from '../../../i18n/LanguageContext';
 
 interface TemplateProps {
   data: ResumeData;
 }
 
 export const ExecutiveGold: React.FC<TemplateProps> = ({ data }) => {
+  const { cv, isRtl } = useLanguage();
   const { personalInfo, experiences, education, skills, softSkills, languages, interests, style } = data;
   const primaryColor = style.primaryColor || '#1e293b';
 
   return (
-    <div className={`a4-sheet bg-white text-slate-800 ${style.fontFamily === 'sans' ? 'font-sans-cv' : style.fontFamily === 'display' ? 'font-display-cv' : style.fontFamily === 'mono' ? 'font-mono-cv' : 'font-serif-cv'} flex flex-col min-h-[297mm] shadow-lg print:shadow-none print:w-full`}>
+    <div dir={isRtl ? 'rtl' : 'ltr'} className={`a4-sheet bg-white text-slate-800 ${style.fontFamily === 'sans' ? 'font-sans-cv' : style.fontFamily === 'display' ? 'font-display-cv' : style.fontFamily === 'mono' ? 'font-mono-cv' : 'font-serif-cv'} flex flex-col min-h-[297mm] shadow-lg print:shadow-none print:w-full`}>
       {/* Top Banner Executive */}
       <header 
         className="p-8 text-white flex justify-between items-center"
@@ -83,7 +85,7 @@ export const ExecutiveGold: React.FC<TemplateProps> = ({ data }) => {
           {experiences && experiences.length > 0 && (
             <section>
               <h2 className="text-xs uppercase font-bold tracking-widest text-slate-900 border-b-2 pb-1 mb-4 flex items-center justify-between" style={{ borderColor: primaryColor }}>
-                <span>Expériences professionnelles</span>
+                <span>{cv.experience}</span>
               </h2>
 
               <div className="space-y-4">
@@ -92,7 +94,7 @@ export const ExecutiveGold: React.FC<TemplateProps> = ({ data }) => {
                     <div className="flex justify-between items-baseline">
                       <h3 className="text-xs font-bold text-slate-900">{exp.role}</h3>
                       <span className="text-[11px] font-semibold text-slate-500">
-                        {exp.startDate} – {exp.current ? 'Présent' : exp.endDate}
+                        {exp.startDate} – {exp.current ? cv.present : exp.endDate}
                       </span>
                     </div>
                     <div className="text-[11px] font-medium text-amber-700 mb-1">
@@ -119,7 +121,7 @@ export const ExecutiveGold: React.FC<TemplateProps> = ({ data }) => {
           {education && education.length > 0 && (
             <section>
               <h2 className="text-xs uppercase font-bold tracking-widest text-slate-900 border-b-2 pb-1 mb-4" style={{ borderColor: primaryColor }}>
-                <span>Formations & Diplômes</span>
+                <span>{cv.education}</span>
               </h2>
 
               <div className="space-y-3">
@@ -147,7 +149,7 @@ export const ExecutiveGold: React.FC<TemplateProps> = ({ data }) => {
           {skills && skills.length > 0 && (
             <section>
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 border-b pb-1 mb-2.5" style={{ borderColor: primaryColor }}>
-                Compétences clés
+                {cv.keySkills}
               </h3>
               <div className="flex flex-wrap gap-1.5">
                 {skills.map((skill, idx) => (
@@ -162,7 +164,7 @@ export const ExecutiveGold: React.FC<TemplateProps> = ({ data }) => {
           {softSkills && softSkills.length > 0 && (
             <section>
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 border-b pb-1 mb-2.5" style={{ borderColor: primaryColor }}>
-                Savoir-être
+                {cv.softSkillsHeading}
               </h3>
               <ul className="space-y-1 text-xs text-slate-600">
                 {softSkills.map((soft, sidx) => (
@@ -178,7 +180,7 @@ export const ExecutiveGold: React.FC<TemplateProps> = ({ data }) => {
           {languages && languages.length > 0 && (
             <section>
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 border-b pb-1 mb-2.5" style={{ borderColor: primaryColor }}>
-                Langues
+                {cv.languages}
               </h3>
               <ul className="space-y-1.5 text-xs text-slate-700">
                 {languages.map((lang, lidx) => (
@@ -194,7 +196,7 @@ export const ExecutiveGold: React.FC<TemplateProps> = ({ data }) => {
           {interests && interests.length > 0 && (
             <section>
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 border-b pb-1 mb-2" style={{ borderColor: primaryColor }}>
-                Intérêts
+                {cv.interests}
               </h3>
               <p className="text-[11px] leading-relaxed text-slate-600">
                 {interests.join(' • ')}
