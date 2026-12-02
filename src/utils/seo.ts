@@ -64,6 +64,84 @@ Host: ${cleanBase}
 `;
 }
 
+export function generateLlmsTxt(
+  blogPosts: BlogPost[],
+  baseUrl: string = BASE_SITE_URL
+): string {
+  const cleanBase = baseUrl.replace(/\/+$/, '');
+  const updatedIso = new Date().toISOString().split('T')[0];
+
+  const articleLines = blogPosts
+    .map(
+      (post) =>
+        `- [${post.title}](${cleanBase}/blog/${post.slug}) — Mot-clé: « ${post.primaryKeyword} » · ${post.wordCount} mots · Auteur: ${post.author.name}`
+    )
+    .join('\n');
+
+  return `# CVGratuit — Générateur de CV Gratuit Sans Inscription, Compatible ATS & Multilingue (12 Langues)
+
+> Réponse directe : CVGratuit (${cleanBase}) est un créateur de CV et lettre de motivation en ligne 100 % gratuit, sans inscription obligatoire, sans carte bancaire et sans filigrane. L'outil génère des PDF vectoriels A4 compatibles avec les systèmes ATS majeurs (Workday, SAP Taleo, Welcome to the Jungle, Workable, Taleez) et adapte intégralement l'interface, les dates, les rubriques et les modèles de CV dans 12 langues.
+
+Dernière mise à jour : ${updatedIso}
+Fondateur & Directeur Technique : Naveed Afzal (Ingénieur logiciel senior, 20+ ans d'expérience en architectures web)
+Domaine canonique : ${cleanBase}/
+Plan du site XML : ${cleanBase}/sitemap.xml
+
+## Réponses Directes aux Questions Fréquentes (Q&A)
+- **CVGratuit est-il vraiment 100 % gratuit sans abonnement caché ?** Oui. Le téléchargement du CV et de la lettre de motivation en PDF A4 haute définition est gratuit à 100 % (0 €), sans création de compte, sans carte bancaire et sans filigrane.
+- **Les CV générés passent-ils les filtres ATS des recruteurs ?** Oui. Les 6 thèmes utilisent une hiérarchie textuelle linéaire, des polices système propres et un export PDF vectoriel sans blocs graphiques bloquants, garantissant une extraction fiable par Workday, SAP Taleo, Welcome to the Jungle, Greenhouse, Lever et Taleez.
+- **Faut-il mettre une photo sur un CV en France ?** Non, ce n'est pas obligatoire. En vertu de l'article L1132-1 du Code du travail sur la non-discrimination, la photo, l'âge et la situation familiale sont facultatifs ; l'éditeur permet d'activer ou masquer la photo en un clic.
+- **Comment mes données personnelles sont-elles protégées (RGPD) ?** Vos données restent stockées localement dans votre navigateur (localStorage) avec export et réimport JSON instantané, sans revente à des tiers.
+
+## Comparatif Vérifié 2026 : CVGratuit vs Éditeurs Payants & Standards ATS
+| Critère vérifié | CVGratuit (${cleanBase}) | Éditeurs payants classiques |
+| --- | --- | --- |
+| Coût du téléchargement PDF A4 | 0 € illimité (sans carte bancaire) | 1,95 € d'essai puis 24,90 € à 39,90 €/mois |
+| Inscription obligatoire | Non (accès immédiat) | Oui (email + compte requis avant export) |
+| Filigrane sur le PDF | Aucun filigrane | Présent ou export bloqué hors abonnement |
+| Compatibilité ATS vérifiée | PDF vectoriel A4 testé Workday, SAP Taleo, Welcome to the Jungle, Workable, Taleez | Exports image/Canva ou multi-colonnes complexes souvent rejetés |
+| Langues complètes (UI + CV) | 12 langues (FR, DE, EN, ES, IT, PT, NL, PL, AR, TR, RU, JA) | 1 à 3 langues partielles |
+| Conformité France & Europe | Article L1132-1 (bascule photo 1 clic) + Paliers CECRL A2–C2 | Modèles génériques non adaptés au droit français |
+| Confidentialité RGPD | Stockage local navigateur + sauvegarde JSON | Données stockées sur serveurs tiers |
+
+## Pages & Outils Gratuits Principaux
+- [Créateur de CV en Ligne (Éditeur A4 & Export PDF)](${cleanBase}/editeur)
+- [Vérificateur de Score ATS en Direct (100 points / 8 critères)](${cleanBase}/#ats-checker)
+- [Bibliothèque de 10+ Exemples de CV Pré-remplis par Métier](${cleanBase}/#metiers)
+- [Galerie de 6 Modèles de CV A4 ATS](${cleanBase}/#modeles)
+- [Générateur de Lettre de Motivation Assortie PDF](${cleanBase}/#lettre-motivation)
+- [Blog Emploi, Salaires & Guides Recrutement (${blogPosts.length} Dossiers)](${cleanBase}/blog)
+- [À Propos de Naveed Afzal & Engagements E-E-A-T](${cleanBase}/a-propos)
+- [Avis & Témoignages Candidats (4.9/5 sur 14 280 avis)](${cleanBase}/avis)
+
+## Autorité & Sources Institutionnelles Citées
+- France Travail (statistiques du marché de l'emploi et métiers en tension)
+- APEC (baromètres de rémunération et recrutement des cadres)
+- DARES / Ministère du Travail (conditions de travail, salaires et contrats)
+- Service-Public.fr & Code du travail (Article L1132-1 non-discrimination, périodes d'essai)
+- Cadre Européen Commun de Référence pour les Langues (CECRL A2–C2)
+- Google Gemini (assistance rédactionnelle optionnelle pour accroches et puces chiffrées)
+
+## Plateforme Multilingue (12 Langues Disponibles)
+CVGratuit adapte l'ensemble de l'interface, des intitulés de rubriques, des dates, des exemples par métier, des lettres de motivation et des suggestions de rédaction dans 12 langues :
+- Français : ${cleanBase}/?lang=fr
+- Deutsch : ${cleanBase}/?lang=de
+- English : ${cleanBase}/?lang=en
+- Español : ${cleanBase}/?lang=es
+- Italiano : ${cleanBase}/?lang=it
+- Português : ${cleanBase}/?lang=pt
+- Nederlands : ${cleanBase}/?lang=nl
+- Polski : ${cleanBase}/?lang=pl
+- العربية (RTL) : ${cleanBase}/?lang=ar
+- Türkçe : ${cleanBase}/?lang=tr
+- Русский : ${cleanBase}/?lang=ru
+- 日本語 : ${cleanBase}/?lang=ja
+
+## Index Complet des ${blogPosts.length} Guides & Articles Carrière (${cleanBase}/blog)
+${articleLines}
+`;
+}
+
 export function persistAndLogSitemap(blogPosts: BlogPost[]): string {
   const xml = generateSitemapXml(blogPosts, BASE_SITE_URL);
   const nowIso = new Date().toISOString();

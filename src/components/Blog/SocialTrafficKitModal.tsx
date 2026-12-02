@@ -30,9 +30,9 @@ export const SocialTrafficKitModal: React.FC<Props> = ({
     recommendedAnchors: [
       article.primaryKeyword,
       `guide complet ${article.primaryKeyword}`,
-      `modèles de CV gratuits conformes ATS sur CVGratuit.fr`,
+      `modèles de CV gratuits conformes ATS sur CVGratuit`,
     ],
-    embeddableCitationHtml: `<a href="${articleUrl}" title="${article.title}">${article.primaryKeyword} — Guide CVGratuit.fr</a>`,
+    embeddableCitationHtml: `<a href="${articleUrl}" title="${article.title}">${article.primaryKeyword} — Guide CVGratuit</a>`,
     distributionChannels: [
       {
         platform: 'LinkedIn Pulse & Carrousel PDF',
@@ -342,7 +342,7 @@ export const SocialTrafficKitModal: React.FC<Props> = ({
               <span>Stratégie d'Acquisition Maximale (Trafic Organique + Référent)</span>
             </div>
             <p className="text-[11px] leading-relaxed">
-              Combinez le maillage interne entre articles, l'épingle Pinterest haute résolution, le carrousel LinkedIn (07h45–08h30) et les réponses documentées sur Quora/forums pour bâtir des backlinks durables vers <strong>CVGratuit.fr</strong>.
+              Combinez le maillage interne entre articles, l'épingle Pinterest haute résolution, le carrousel LinkedIn (07h45–08h30) et les réponses documentées sur Quora/Reddit/forums pour bâtir des citations et backlinks durables vers <strong>CVGratuit</strong> (<code>cvgratuite.netlify.app</code>).
             </p>
           </div>
         </div>

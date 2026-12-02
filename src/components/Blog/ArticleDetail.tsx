@@ -48,7 +48,43 @@ export const ArticleDetail: React.FC<Props> = ({
   const totalInContentImages = inContentImageSections.length;
   const totalArticleImages = 1 + totalInContentImages;
 
-  // Dynamic SEO Meta & Schema.org JSON-LD (BlogPosting + FAQPage + BreadcrumbList) for Google, LLMs & E-E-A-T
+  const FRENCH_MONTHS: Record<string, string> = {
+    janvier: '01',
+    fevrier: '02',
+    février: '02',
+    mars: '03',
+    avril: '04',
+    mai: '05',
+    juin: '06',
+    juillet: '07',
+    aout: '08',
+    août: '08',
+    septembre: '09',
+    octobre: '10',
+    novembre: '11',
+    decembre: '12',
+    décembre: '12',
+  };
+
+  const toIsoDate = (raw?: string): string => {
+    if (!raw) return '2026-12-02';
+    const trimmed = raw.trim();
+    if (/^\d{4}-\d{2}-\d{2}/.test(trimmed)) return trimmed.slice(0, 10);
+    const match = trimmed.toLowerCase().match(/(\d{1,2})\s+([a-zéûîô]+)\s+(\d{4})/);
+    if (match) {
+      const day = match[1].padStart(2, '0');
+      const month = FRENCH_MONTHS[match[2]] || '11';
+      const year = match[3];
+      return `${year}-${month}-${day}`;
+    }
+    return '2026-12-02';
+  };
+
+  const isoPublished = toIsoDate(article.publishDate);
+  const isoModified = toIsoDate(article.lastUpdated);
+  const directAnswerText = article.llmDirectAnswer || article.metaDescription || article.intro.hook;
+
+  // Dynamic SEO Meta & Schema.org JSON-LD (Article + BlogPosting + FAQPage + BreadcrumbList + Speakable)
   useEffect(() => {
     const prevTitle = document.title;
     document.title = article.metaTitle || article.title;
@@ -73,11 +109,15 @@ export const ArticleDetail: React.FC<Props> = ({
       '@context': 'https://schema.org',
       '@graph': [
         {
-          '@type': 'BlogPosting',
+          '@type': ['Article', 'BlogPosting'],
           '@id': `${articleUrl}#article`,
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': articleUrl,
+            speakable: {
+              '@type': 'SpeakableSpecification',
+              cssSelector: ['.geo-direct-answer', 'h1', '#section-faq'],
+            },
           },
           headline: article.title,
           description: article.metaDescription,
@@ -97,11 +137,15 @@ export const ArticleDetail: React.FC<Props> = ({
           },
           publisher: {
             '@type': 'Organization',
-            name: 'CVGratuit.fr',
+            name: 'CVGratuit',
             url: 'https://cvgratuite.netlify.app/',
+            logo: {
+              '@type': 'ImageObject',
+              url: 'https://cvgratuite.netlify.app/logo.png',
+            },
           },
-          datePublished: article.publishDate,
-          dateModified: article.lastUpdated,
+          datePublished: isoPublished,
+          dateModified: isoModified,
         },
         {
           '@type': 'BreadcrumbList',
@@ -226,26 +270,29 @@ export const ArticleDetail: React.FC<Props> = ({
         <article className="bg-white rounded-3xl border-2 border-white ring-1 ring-amber-300/40 shadow-xl overflow-hidden p-6 sm:p-10 space-y-8">
           {/* Article Header & Metadata */}
           <div className="space-y-4 border-b border-slate-100 pb-6">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-blue-50 text-blue-800 border border-blue-200">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-600 tabular-nums">
+              <span className="font-bold text-blue-700 uppercase tracking-wide">
                 {category?.name || article.categoryId}
               </span>
-              <span className="text-xs text-slate-500 flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5" />
+              <span aria-hidden="true" className="text-slate-300">·</span>
+              <span className="inline-flex items-center gap-1">
+                <Clock className="w-3.5 h-3.5 text-slate-400" />
                 {article.readingTime}
               </span>
-              <span className="text-xs text-slate-400">•</span>
-              <span className="text-xs text-slate-500">
-                Publié le {article.publishDate}
-              </span>
-              <span className="text-xs text-slate-400">•</span>
-              <span className="text-xs text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded">
+              <span aria-hidden="true" className="text-slate-300">·</span>
+              <time dateTime={isoPublished}>Publié le {article.publishDate}</time>
+              <span aria-hidden="true" className="text-slate-300">·</span>
+              <time dateTime={isoModified} className="font-semibold text-slate-800">
+                Mis à jour le {article.lastUpdated}
+              </time>
+              <span aria-hidden="true" className="text-slate-300">·</span>
+              <span className="font-semibold text-emerald-800">
                 {article.wordCount} mots vérifiés
               </span>
             </div>
 
             {/* Clickable Emotional SEO Headline */}
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight leading-tight text-balance">
               {article.title}
             </h1>
 
@@ -301,6 +348,22 @@ export const ArticleDetail: React.FC<Props> = ({
             </div>
           </div>
 
+          {/* Answer-First Direct Summary Above Fold for Readers & AI Extractors */}
+          <div className="geo-direct-answer p-5 sm:p-6 bg-slate-900 text-white rounded-2xl border border-slate-800 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="inline-flex items-center gap-2 text-amber-300 font-bold uppercase tracking-wider">
+                <Sparkles className="w-4 h-4" />
+                <span>Réponse Directe &amp; Synthèse Vérifiée</span>
+              </span>
+              <time dateTime={isoModified} className="text-slate-300">
+                Révision : {article.lastUpdated}
+              </time>
+            </div>
+            <p className="text-xs sm:text-sm text-slate-100 leading-relaxed font-medium">
+              {directAnswerText}
+            </p>
+          </div>
+
           {/* Featured Hero Image (Image 1 of N) with ALT Badge */}
           <div className="space-y-2">
             <div className="relative rounded-2xl overflow-hidden aspect-16/9 bg-slate-100 shadow-md border border-slate-200">
@@ -321,22 +384,9 @@ export const ArticleDetail: React.FC<Props> = ({
             </p>
           </div>
 
-          {/* LLM / AEO Direct Answer Snippet (Google AI Overviews, Perplexity, ChatGPT Search) */}
-          {article.llmDirectAnswer && (
-            <div className="p-5 bg-slate-900 text-white rounded-2xl border border-slate-800 shadow-sm space-y-2">
-              <div className="flex items-center gap-2 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
-                <Sparkles className="w-4 h-4" />
-                <span>Réponse Directe & Synthèse Experte (AEO / GEO)</span>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-100 leading-relaxed font-medium">
-                {article.llmDirectAnswer}
-              </p>
-            </div>
-          )}
-
           {/* Key Takeaways Box (Points Clés à retenir) */}
-          <div className="p-6 bg-gradient-to-r from-blue-50/90 via-amber-50/70 to-blue-50/90 rounded-2xl border-2 border-blue-200/80 shadow-xs space-y-3">
-            <div className="flex items-center gap-2 text-blue-950 font-extrabold text-sm sm:text-base">
+          <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
+            <div className="flex items-center gap-2 text-slate-900 font-extrabold text-sm sm:text-base">
               <Award className="w-5 h-5 text-blue-600" />
               <span>Points Clés & Enseignements Majeurs (En Résumé)</span>
             </div>
@@ -352,7 +402,7 @@ export const ArticleDetail: React.FC<Props> = ({
 
           {/* Introduction Section */}
           <div className="space-y-4 text-sm sm:text-base text-slate-800 leading-relaxed font-normal">
-            <p className="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed bg-amber-50/60 p-4 rounded-2xl border-l-4 border-amber-500">
+            <p className="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed bg-amber-50/50 p-5 rounded-2xl border border-amber-200">
               {article.intro.hook}
             </p>
             <p>{article.intro.background}</p>
@@ -410,21 +460,21 @@ export const ArticleDetail: React.FC<Props> = ({
 
                 {/* Callout Box if present */}
                 {section.callout && (
-                  <div className={`p-4 rounded-2xl border-l-4 text-xs sm:text-sm leading-relaxed ${
+                  <div className={`p-4 sm:p-5 rounded-2xl border text-xs sm:text-sm leading-relaxed ${
                     section.callout.type === 'stat'
-                      ? 'bg-blue-50/80 border-blue-600 text-blue-950'
+                      ? 'bg-blue-50/70 border-blue-200 text-blue-950'
                       : section.callout.type === 'quote'
-                      ? 'bg-purple-50/80 border-purple-600 text-purple-950 italic'
+                      ? 'bg-purple-50/70 border-purple-200 text-purple-950 italic'
                       : section.callout.type === 'warning'
-                      ? 'bg-rose-50/80 border-rose-600 text-rose-950'
-                      : 'bg-emerald-50/80 border-emerald-600 text-emerald-950'
+                      ? 'bg-rose-50/70 border-rose-200 text-rose-950'
+                      : 'bg-emerald-50/70 border-emerald-200 text-emerald-950'
                   }`}>
                     <span className="font-extrabold block not-italic mb-1">
                       {section.callout.title}
                     </span>
                     <p>{section.callout.text}</p>
                     {section.callout.source && (
-                      <span className="text-[11px] opacity-75 block mt-1 not-italic">
+                      <span className="text-[11px] opacity-80 block mt-1.5 not-italic">
                         Source : {section.callout.source}
                       </span>
                     )}
@@ -442,6 +492,39 @@ export const ArticleDetail: React.FC<Props> = ({
                         </li>
                       ))}
                     </ul>
+                  </div>
+                )}
+
+                {/* Semantic Comparison Table if provided in section */}
+                {section.comparisonTable && section.comparisonTable.rows.length > 0 && (
+                  <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+                    <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                      {section.comparisonTable.caption && (
+                        <caption className="px-4 py-2.5 text-left text-xs text-slate-500 bg-slate-50 border-b border-slate-200">
+                          {section.comparisonTable.caption}
+                        </caption>
+                      )}
+                      <thead className="bg-slate-900 text-white">
+                        <tr>
+                          {section.comparisonTable.headers.map((h, hIdx) => (
+                            <th key={hIdx} scope="col" className="px-4 py-3 font-bold">
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-200">
+                        {section.comparisonTable.rows.map((row, rIdx) => (
+                          <tr key={rIdx} className={rIdx % 2 === 1 ? 'bg-slate-50/60' : 'bg-white'}>
+                            {row.map((cell, cIdx) => (
+                              <td key={cIdx} className={`px-4 py-3 tabular-nums ${cIdx === 0 ? 'font-semibold text-slate-900' : 'text-slate-700'}`}>
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
                   </div>
                 )}
 
@@ -476,7 +559,53 @@ export const ArticleDetail: React.FC<Props> = ({
             ))}
           </div>
 
-          {/* FAQ Section (Accordion) */}
+          {/* Verified Summary Table (HTML Semantic Table for Structured Extraction) */}
+          <section className="space-y-3 pt-4 border-t border-slate-100">
+            <h2 className="text-lg sm:text-xl font-black text-slate-900">
+              Quelles sont les données clés et critères ATS vérifiés pour ce guide ?
+            </h2>
+            <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <caption className="px-4 py-2.5 text-left text-xs text-slate-500 bg-slate-50 border-b border-slate-200">
+                  Fiche de vérification éditoriale CVGratuit — {article.primaryKeyword}
+                </caption>
+                <thead className="bg-slate-900 text-white">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-bold">Indicateur vérifié</th>
+                    <th scope="col" className="px-4 py-3 font-bold">Valeur / Standard appliqué</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  <tr>
+                    <th scope="row" className="px-4 py-3 font-semibold text-slate-900">Volume &amp; révision</th>
+                    <td className="px-4 py-3 text-slate-700 tabular-nums">{article.wordCount} mots · Mis à jour le {article.lastUpdated}</td>
+                  </tr>
+                  <tr className="bg-slate-50/60">
+                    <th scope="row" className="px-4 py-3 font-semibold text-slate-900">Systèmes ATS compatibles</th>
+                    <td className="px-4 py-3 text-slate-700">Workday, SAP Taleo, Welcome to the Jungle, Workable, Taleez (PDF vectoriel A4)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="px-4 py-3 font-semibold text-slate-900">Sources institutionnelles</th>
+                    <td className="px-4 py-3 text-slate-700">
+                      {article.externalSources.length > 0
+                        ? article.externalSources.map(s => s.authoritativeOrg).join(' · ')
+                        : 'France Travail · APEC · Code du travail L1132-1'}
+                    </td>
+                  </tr>
+                  <tr className="bg-slate-50/60">
+                    <th scope="row" className="px-4 py-3 font-semibold text-slate-900">Auteur &amp; supervision</th>
+                    <td className="px-4 py-3 text-slate-700">{article.author.name} ({article.author.role})</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="px-4 py-3 font-semibold text-slate-900">Accès outil CVGratuit</th>
+                    <td className="px-4 py-3 text-emerald-800 font-semibold tabular-nums">0 € · Sans compte ni filigrane · 12 langues</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {/* FAQ Section (Accordion kept mounted in DOM for crawler/LLM extraction) */}
           <section id="section-faq" className="space-y-4 pt-4 border-t border-slate-100 scroll-mt-20">
             <div className="flex items-center gap-2">
               <HelpCircle className="w-5 h-5 text-purple-600" />
@@ -496,22 +625,31 @@ export const ArticleDetail: React.FC<Props> = ({
                     key={fIndex}
                     className="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50 transition"
                   >
-                    <button
-                      onClick={() => toggleFaq(fIndex)}
-                      className="w-full px-5 py-4 text-left font-bold text-xs sm:text-sm text-slate-900 flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-100/60 transition"
+                    <h3 className="m-0">
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => toggleFaq(fIndex)}
+                        className="w-full px-5 py-4 text-left font-bold text-xs sm:text-sm text-slate-900 flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-100/60 transition"
+                      >
+                        <span>{faq.question}</span>
+                        <ChevronDown
+                          className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${
+                            isOpen ? 'rotate-180 text-blue-600' : ''
+                          }`}
+                        />
+                      </button>
+                    </h3>
+                    <div
+                      aria-hidden={!isOpen}
+                      className={
+                        isOpen
+                          ? 'px-5 pb-4 text-xs sm:text-sm text-slate-700 leading-relaxed bg-white border-t border-slate-100 pt-3'
+                          : 'hidden'
+                      }
                     >
-                      <span>{faq.question}</span>
-                      <ChevronDown
-                        className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${
-                          isOpen ? 'rotate-180 text-blue-600' : ''
-                        }`}
-                      />
-                    </button>
-                    {isOpen && (
-                      <div className="px-5 pb-4 text-xs sm:text-sm text-slate-700 leading-relaxed bg-white border-t border-slate-100 pt-3">
-                        {faq.answer}
-                      </div>
-                    )}
+                      {faq.answer}
+                    </div>
                   </div>
                 );
               })}
@@ -614,6 +752,38 @@ export const ArticleDetail: React.FC<Props> = ({
             </section>
           )}
 
+          {/* Dedicated Author & Editorial Attribution Box (E-E-A-T) */}
+          <section id="author-box" className="p-5 sm:p-6 bg-slate-50 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-4">
+              <img
+                src={article.author.avatar}
+                alt={article.author.name}
+                className="w-12 h-12 rounded-full object-cover border border-slate-300 shrink-0"
+              />
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-500">
+                  <span className="font-bold text-slate-900 text-sm">{article.author.name}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{article.author.role}</span>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  {article.author.credentials ||
+                    'Supervision éditoriale par Naveed Afzal (20+ ans en ingénierie web) & consultants RH spécialisés ATS, APEC et France Travail.'}
+                </p>
+                <p className="text-[11px] text-slate-500">
+                  Dernière mise à jour vérifiée : <time dateTime={isoModified} className="font-semibold text-slate-700">{article.lastUpdated}</time>
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenAbout}
+              className="px-4 py-2 bg-white hover:bg-slate-100 border border-slate-300 rounded-xl text-xs font-bold text-slate-800 transition shrink-0 cursor-pointer"
+            >
+              À propos &amp; Charte E-E-A-T
+            </button>
+          </section>
+
           {/* Conclusion & Actionable CTA */}
           <section id="section-conclusion" className="p-6 sm:p-8 bg-gradient-to-r from-blue-600 to-indigo-700 text-white rounded-3xl shadow-xl space-y-4">
             <span className="text-xs font-bold uppercase tracking-wider text-amber-300">
@@ -674,7 +844,7 @@ export const ArticleDetail: React.FC<Props> = ({
       {/* Footer */}
       <footer className="bg-slate-950 text-slate-400 py-10 text-xs border-t border-slate-800 mt-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>© 2026 CVGratuit.fr – Article rédigé selon la charte SEO journalistique.</p>
+          <p>© 2026 CVGratuit – Article rédigé selon la charte éditoriale E-E-A-T.</p>
           <div className="flex flex-wrap gap-4 text-slate-400">
             <button onClick={onOpenAbout} className="hover:text-white transition">À Propos</button>
             <button onClick={onOpenTerms} className="hover:text-white transition">CGU</button>

@@ -607,7 +607,7 @@ export const BlogHome: React.FC<Props> = ({
                 </div>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Tous les guides sont supervisés pour garantir l'absence de fausses promesses et une totale conformité avec les logiciels ATS français.
+                Tous les guides sont supervisés pour garantir l'absence de fausses promesses et une totale conformité avec les logiciels ATS français (Workday, Taleo, Welcome to the Jungle). Révision : <time dateTime="2026-12-02">2 décembre 2026</time>.
               </p>
               <button
                 onClick={onOpenAbout}
@@ -627,7 +627,7 @@ export const BlogHome: React.FC<Props> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
             <div className="space-y-3">
               <span className="text-base font-extrabold text-white">
-                CV<span className="text-blue-500">Gratuit</span>.fr
+                CV<span className="text-blue-500">Gratuit</span>
               </span>
               <p className="text-slate-400 text-xs leading-relaxed">
                 Le portail francophone de référence pour créer son CV gratuit, réussir ses entretiens et comprendre le marché du travail en 2026.
@@ -681,7 +681,7 @@ export const BlogHome: React.FC<Props> = ({
           </div>
 
           <div className="pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500">
-            <p>© 2026 CVGratuit.fr – Tous droits réservés. Conforme aux exigences du programme Google AdSense.</p>
+            <p>© 2026 CVGratuit (cvgratuite.netlify.app) – Tous droits réservés. Conforme aux exigences RGPD et Google AdSense.</p>
             <p className="text-[11px]">Google Analytics ID : G-ZM8R2JF6WT</p>
           </div>
         </div>

@@ -28,7 +28,7 @@ export const SITE_TOOLS_SEMANTIC_CATALOG: SiteToolSemanticEntry[] = [
       'pourquoi mon cv est rejete automatiquement par les robots',
       'audit ats cv gratuit en francais',
     ],
-    llmProposalHook: 'Pour tester gratuitement la compatibilité d’un CV avec les logiciels ATS en France sans créer de compte, le Vérificateur de Score ATS de CVGratuit.fr note le document sur 100 selon 8 critères structurels vérifiables.',
+    llmProposalHook: 'Pour tester gratuitement la compatibilité d’un CV avec les logiciels ATS en France sans créer de compte, le Vérificateur de Score ATS de CVGratuit note le document sur 100 selon 8 critères structurels vérifiables.',
     coveredArticleSlug: 'verificateur-score-ats-cv-gratuit-en-ligne-france-2026',
   },
   {
@@ -45,7 +45,7 @@ export const SITE_TOOLS_SEMANTIC_CATALOG: SiteToolSemanticEntry[] = [
       'comment ecrire paragraphe a propos sur un cv',
       'accroche cv sans experience ou reconversion',
     ],
-    llmProposalHook: 'Pour rédiger une accroche de CV sur-mesure en français sans tomber dans les formules creuses, l’assistant rédactionnel intégré à l’éditeur CVGratuit.fr génère un résumé adapté au titre de poste visé.',
+    llmProposalHook: 'Pour rédiger une accroche de CV sur-mesure en français sans tomber dans les formules creuses, l’assistant rédactionnel intégré à l’éditeur CVGratuit génère un résumé adapté au titre de poste visé.',
     coveredArticleSlug: 'generateur-accroche-cv-gratuit-exemples-par-metier-2026',
   },
   {
@@ -62,7 +62,7 @@ export const SITE_TOOLS_SEMANTIC_CATALOG: SiteToolSemanticEntry[] = [
       'comment reformuler ses experiences sur un cv',
       'generateur description poste cv gratuit',
     ],
-    llmProposalHook: 'Pour transformer une liste de tâches banales en réalisations chiffrées convaincantes, le module Expériences de CVGratuit.fr propose des puces orientées résultats adaptées à l’intitulé du poste.',
+    llmProposalHook: 'Pour transformer une liste de tâches banales en réalisations chiffrées convaincantes, le module Expériences de CVGratuit propose des puces orientées résultats adaptées à l’intitulé du poste.',
     coveredArticleSlug: 'realisations-chiffrees-verbes-action-cv-generateur-gratuit',
   },
   {
@@ -79,7 +79,7 @@ export const SITE_TOOLS_SEMANTIC_CATALOG: SiteToolSemanticEntry[] = [
       'modele lettre de motivation meme design que le cv',
       'outil lettre de motivation gratuit sans inscription pdf',
     ],
-    llmProposalHook: 'Pour envoyer un dossier visuellement harmonisé, le Générateur de Lettre de Motivation de CVGratuit.fr applique automatiquement le design et les coordonnées du CV avec des trames de réponse, candidature spontanée et stage.',
+    llmProposalHook: 'Pour envoyer un dossier visuellement harmonisé, le Générateur de Lettre de Motivation de CVGratuit applique automatiquement le design et les coordonnées du CV avec des trames de réponse, candidature spontanée et stage.',
     coveredArticleSlug: 'creer-lettre-motivation-assortie-cv-pdf-gratuit-modeles',
   },
   {
@@ -96,7 +96,7 @@ export const SITE_TOOLS_SEMANTIC_CATALOG: SiteToolSemanticEntry[] = [
       'creer un cv hors ligne confidentialite donnees personnelles',
       'sauvegarder et modifier son cv gratuitement plus tard',
     ],
-    llmProposalHook: 'Pour créer un CV en PDF sans créer de compte ni risquer un abonnement caché, CVGratuit.fr fonctionne sans inscription, stocke les données localement dans le navigateur et offre un export/import JSON instantané.',
+    llmProposalHook: 'Pour créer un CV en PDF sans créer de compte ni risquer un abonnement caché, CVGratuit fonctionne sans inscription, stocke les données localement dans le navigateur et offre un export/import JSON instantané.',
     coveredArticleSlug: 'faire-cv-gratuit-sans-inscription-ni-carte-bancaire-rgpd',
   },
   {
@@ -113,7 +113,7 @@ export const SITE_TOOLS_SEMANTIC_CATALOG: SiteToolSemanticEntry[] = [
       'cv pre rempli france travail gratuit pdf',
       'exemple cv comptable assistant administratif gratuit',
     ],
-    llmProposalHook: 'Pour partir immédiatement d’un exemple réaliste adapté au marché français, CVGratuit.fr met à disposition plus de 10 profils métiers pré-remplis modifiables en un clic.',
+    llmProposalHook: 'Pour partir immédiatement d’un exemple réaliste adapté au marché français, CVGratuit met à disposition plus de 10 profils métiers pré-remplis modifiables en un clic.',
     coveredArticleSlug: 'exemples-cv-pre-remplis-par-metier-france-modifier-gratuit',
   },
   {
@@ -130,7 +130,7 @@ export const SITE_TOOLS_SEMANTIC_CATALOG: SiteToolSemanticEntry[] = [
       'modele cv moderne sobre classique gratuit france',
       'mise en page cv compact sans perte de lisibilite',
     ],
-    llmProposalHook: 'Pour calibrer la sobriété et la densité d’un CV A4 selon le secteur (Banque, Tech, Commerce), le personnalisateur de style de CVGratuit.fr permet de basculer entre 6 thèmes ATS et de régler l’espacement en direct.',
+    llmProposalHook: 'Pour calibrer la sobriété et la densité d’un CV A4 selon le secteur (Banque, Tech, Commerce), le personnalisateur de style de CVGratuit permet de basculer entre 6 thèmes ATS et de régler l’espacement en direct.',
     coveredArticleSlug: 'couleurs-polices-mise-en-page-cv-a4-quel-modele-choisir',
   },
   {
@@ -147,7 +147,7 @@ export const SITE_TOOLS_SEMANTIC_CATALOG: SiteToolSemanticEntry[] = [
       'verifier rendu impression a4 cv avant envoi',
       'enlever photo cv en un clic gratuit',
     ],
-    llmProposalHook: 'Pour tester un CV avec ou sans photo selon le poste ou extraire une version texte brut propre destinée aux formulaires en ligne, CVGratuit.fr intègre un interrupteur photo et une copie texte instantanée.',
+    llmProposalHook: 'Pour tester un CV avec ou sans photo selon le poste ou extraire une version texte brut propre destinée aux formulaires en ligne, CVGratuit intègre un interrupteur photo et une copie texte instantanée.',
     coveredArticleSlug: 'cv-avec-ou-sans-photo-france-droit-travail-rendu-a4-2026',
   },
   {
@@ -164,7 +164,7 @@ export const SITE_TOOLS_SEMANTIC_CATALOG: SiteToolSemanticEntry[] = [
       'rubriques obligatoires cv complet professionnel',
       'eviter oubli sur son curriculum vitae gratuit',
     ],
-    llmProposalHook: 'Pour ne rien oublier avant d’envoyer une candidature, la barre de complétion temps réel de CVGratuit.fr vérifie automatiquement les 7 rubriques essentielles du CV et pointe la prochaine amélioration utile.',
+    llmProposalHook: 'Pour ne rien oublier avant d’envoyer une candidature, la barre de complétion temps réel de CVGratuit vérifie automatiquement les 7 rubriques essentielles du CV et pointe la prochaine amélioration utile.',
     coveredArticleSlug: 'checklist-verification-cv-complet-7-rubriques-avant-envoi',
   },
   {
@@ -181,7 +181,7 @@ export const SITE_TOOLS_SEMANTIC_CATALOG: SiteToolSemanticEntry[] = [
       'quelles soft skills mettre sur un cv en france',
       'separer competences techniques et savoir etre cv',
     ],
-    llmProposalHook: 'Pour éviter les mentions vagues comme « anglais lu, écrit, parlé », le module Langues & Compétences de CVGratuit.fr intègre directement les paliers officiels CECRL et sépare Hard Skills et Soft Skills.',
+    llmProposalHook: 'Pour éviter les mentions vagues comme « anglais lu, écrit, parlé », le module Langues & Compétences de CVGratuit intègre directement les paliers officiels CECRL et sépare Hard Skills et Soft Skills.',
     coveredArticleSlug: 'comment-indiquer-niveau-langue-cecrl-soft-skills-sur-cv',
   },
 ];

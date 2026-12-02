@@ -282,29 +282,32 @@ export const LandingFaqSection: React.FC<LandingFaqSectionProps> = ({
                     </button>
                   </h3>
 
-                  {isOpen && (
-                    <div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={headerId}
-                      className="px-5 sm:px-6 pb-5 pt-1 pl-12 sm:pl-14 text-sm text-slate-600 leading-relaxed space-y-3"
-                    >
-                      <p>{item.answer}</p>
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={headerId}
+                    aria-hidden={!isOpen}
+                    className={
+                      isOpen
+                        ? 'px-5 sm:px-6 pb-5 pt-1 pl-12 sm:pl-14 text-sm text-slate-600 leading-relaxed space-y-3'
+                        : 'hidden'
+                    }
+                  >
+                    <p>{item.answer}</p>
 
-                      {item.actionLabel && item.actionTarget && (
-                        <div className="pt-1">
-                          <button
-                            type="button"
-                            onClick={() => handleAction(item)}
-                            className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-700 hover:underline cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-2 rounded"
-                          >
-                            <span>{item.actionLabel}</span>
-                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  )}
+                    {item.actionLabel && item.actionTarget && (
+                      <div className="pt-1">
+                        <button
+                          type="button"
+                          onClick={() => handleAction(item)}
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-700 hover:underline cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-2 rounded"
+                        >
+                          <span>{item.actionLabel}</span>
+                          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 </div>
               );
             })}

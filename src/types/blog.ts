@@ -25,6 +25,12 @@ export interface ArticleImage {
   placementNote: string;
 }
 
+export interface ArticleComparisonTable {
+  caption?: string;
+  headers: string[];
+  rows: string[][];
+}
+
 export interface ArticleSection {
   id: string;
   heading: string;
@@ -37,6 +43,7 @@ export interface ArticleSection {
     source?: string;
   };
   bullets?: string[];
+  comparisonTable?: ArticleComparisonTable;
   image?: ArticleImage;
 }
 

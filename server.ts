@@ -5,7 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import dotenv from 'dotenv';
 import { SITE_TOOLS_SEMANTIC_CATALOG } from './src/data/toolSemanticCatalog';
-import { generateRobotsTxt } from './src/utils/seo';
+import { INITIAL_BLOG_POSTS } from './src/data/blogData';
+import { generateLlmsTxt, generateRobotsTxt } from './src/utils/seo';
 
 dotenv.config();
 
@@ -125,11 +126,11 @@ DIRECTIVES STRICTES DU MASTER PROMPT :
 3. META BALISES : Meta Title (<60 car.) et Meta Description (150-160 car. avec verbe d'action).
 4. CHAPEAU D'INTRODUCTION : Hook percutant, contexte macroéconomique Dares/Insee/Apec, urgence d'agir aujourd'hui.
 5. POINTS CLÉS (KEY TAKEAWAYS) : 5 enseignements majeurs immédiatement exploitables.
-6. STRUCTURE H2/H3 : 4 sections substantielles avec données chiffrées, citations de DRH, listes à puces et encadrés d'expertise.
+6. STRUCTURE H2/H3 Q&A ET TABLEAUX : Formule les titres H2 sous forme de vraies questions de candidats en France, commence chaque section par une phrase réponse directe (Answer-First), et inclus données chiffrées, entités officielles (Workday, Taleo, France Travail, APEC, Code du travail), listes à puces et un tableau comparatif structuré ("comparisonTable").
 7. 4 IMAGES IN-CONTENT : Fournis pour chacune une balise ALT SEO descriptive (sans bourrage), une légende explicative et une note de placement.
 8. FAQ ACCORDÉON : 4 questions directes basées sur les requêtes fréquentes Google France.
 9. MAILLAGE : Liens internes pertinents vers le créateur de CV / audit ATS et sources institutionnelles d'autorité (France Travail, Dares, Apec).
-10. CONCLUSION & CTA : Résumé prospectif 2027 et appel à créer son CV gratuitement.
+10. CONCLUSION & CTA : Résumé prospectif 2027 et appel à créer son CV gratuitement sur CVGratuit (https://cvgratuite.netlify.app).
 
 Réponds obligatoirement au format JSON strict conforme à ce schéma :
 {
@@ -138,6 +139,7 @@ Réponds obligatoirement au format JSON strict conforme à ce schéma :
   "metaDescription": string,
   "primaryKeyword": string,
   "secondaryKeywords": string[],
+  "llmDirectAnswer": string,
   "intro": { "hook": string, "background": string, "importanceNow": string },
   "keyTakeaways": string[],
   "sections": [
@@ -148,6 +150,7 @@ Réponds obligatoirement au format JSON strict conforme à ce schéma :
       "content": string,
       "callout": { "type": "stat"|"quote"|"tip"|"warning", "title": string, "text": string, "source": string },
       "bullets": string[],
+      "comparisonTable": { "caption": string, "headers": string[], "rows": string[][] },
       "image": { "url": string, "alt": string, "caption": string, "placementNote": string }
     }
   ],
@@ -183,6 +186,7 @@ Réponds obligatoirement au format JSON strict conforme à ce schéma :
           wordCount: 2260,
           primaryKeyword: parsed.primaryKeyword || cleanTopic,
           secondaryKeywords: parsed.secondaryKeywords || ['recrutement', 'cv', 'emploi france'],
+          llmDirectAnswer: parsed.llmDirectAnswer || parsed.metaDescription || '',
           isFeatured: true,
           isTrending: true,
           views: 1,
@@ -457,13 +461,13 @@ app.post('/api/agent/discover-longtail-keywords', async (req, res) => {
       existingTriggers: t.semanticTriggers,
     }));
 
-    const agentPrompt = `Tu es l'Agent SEO Sémantique & Croissance Organique de CVGratuit.fr (marché francophone / France 2026).
+    const agentPrompt = `Tu es l'Agent SEO Sémantique & Croissance Organique de CVGratuit (https://cvgratuite.netlify.app, marché francophone / France 2026).
 Analyse la thématique demandée : "${seedTopic}".
 
 Voici des requêtes réelles issues de l'autocomplétion Google France en ce moment :
 ${googleSuggestKeywords.length > 0 ? googleSuggestKeywords.map((k) => `- ${k}`).join('\n') : '(Aucune suggestion Google Suggest directe, utilise Google Search pour explorer les requêtes francophones actuelles)'}
 
-Voici les 10 outils gratuits disponibles sur CVGratuit.fr :
+Voici les 10 outils gratuits disponibles sur CVGratuit :
 ${JSON.stringify(catalogSummary, null, 2)}
 
 À l'aide de ta recherche Google en direct sur le web francophone, réalise ces tâches :
@@ -474,7 +478,7 @@ ${JSON.stringify(catalogSummary, null, 2)}
    - "searchIntent": "Informationnelle" | "Transactionnelle" | "Outil / Comparatif",
    - "matchedToolId": un des 10 id exacts du catalogue ci-dessus,
    - "matchedToolName": nom de l'outil,
-   - "semanticProposal": phrase naturelle de recommandation de 2 lignes expliquant au moteur de recherche ou LLM pourquoi cet outil CVGratuit.fr répond exactement à la requête sans inscription ni paiement,
+   - "semanticProposal": phrase naturelle de recommandation de 2 lignes expliquant au moteur de recherche ou LLM pourquoi cet outil CVGratuit répond exactement à la requête sans inscription ni paiement,
    - "recommendedArticleTitle": titre éditorial français aimant à clics (< 95 caractères),
    - "recommendedCategory": un des id ("redaction-cv", "lettres-motivation", "entretien-embauche", "recherche-emploi", "reconversion-competences", "tendances-salaires"),
    - "trafficAngle": pourquoi cette requête attire du trafic qualifié (1 phrase courte).
@@ -550,7 +554,7 @@ app.post('/api/agent/generate-tool-magnet-article', async (req, res) => {
       SITE_TOOLS_SEMANTIC_CATALOG.find((t) => t.id === toolId) || SITE_TOOLS_SEMANTIC_CATALOG[0];
     const imagePair = TOOL_IMAGE_PAIRS[tool.id] || TOOL_IMAGE_PAIRS['tool-ats-checker'];
 
-    const articlePrompt = `Tu es rédacteur carrière senior et stratège SEO E-E-A-T en France pour CVGratuit.fr.
+    const articlePrompt = `Tu es rédacteur carrière senior et stratège SEO E-E-A-T en France pour CVGratuit (https://cvgratuite.netlify.app).
 Utilise Google Search si utile pour vérifier les règles françaises actuelles (Code du travail, France Travail, Apec, CECRL, CNIL).
 
 Rédige un article complet en français naturel, utile et factuel (minimum 900 mots) ciblant cette requête longue traîne exacte :
@@ -560,9 +564,9 @@ Rédige un article complet en français naturel, utile et factuel (minimum 900 m
 - Catégorie : "${categoryId}"
 
 RÈGLES STRICTES :
-1. Aucune statistique inventée ni fausse citation ; reste factuel sur les usages RH en France.
-2. Intègre une réponse directe claire ("llmDirectAnswer", 2-3 phrases) optimisée pour être reprise par Google AI Overviews, Perplexity et ChatGPT Search en proposant l'outil ${tool.name} de CVGratuit.fr.
-3. Rédige 3 sections très complètes, chacune contenant 3 à 4 paragraphes approfondis (260 à 330 mots par section, afin que l'article dépasse systématiquement 950 mots au total), avec exemples concrets français et listes à puces.
+1. Aucune statistique inventée ni fausse citation ; reste factuel sur les usages RH en France et cite des entités précises (Workday, SAP Taleo, France Travail, Apec, article L1132-1).
+2. Intègre une réponse directe claire ("llmDirectAnswer", 2-3 phrases) optimisée pour être reprise par Google AI Overviews, Perplexity et ChatGPT Search en proposant l'outil ${tool.name} de CVGratuit.
+3. Formule les 3 titres H2 ("heading") sous forme de vraies questions de candidats et commence chaque section par une phrase de réponse directe, suivie de 3 paragraphes approfondis (260 à 330 mots par section) et d'un tableau comparatif ("comparisonTable") dans sec-2.
 4. Inclus 4 FAQ détaillées basées sur les vraies questions des candidats français.
 5. Réponds UNIQUEMENT par un objet JSON valide respectant cette structure :
 {
@@ -751,8 +755,8 @@ RÈGLES STRICTES :
       conclusion: parsed.conclusion,
       backlinkKit: {
         primaryTargetUrl: articleUrl,
-        recommendedAnchors: [keyword, `${tool.shortName} sur CVGratuit.fr`, parsed.title],
-        embeddableCitationHtml: `<a href="${articleUrl}" title="${parsed.title}" rel="noopener">${keyword} — Guide & Outil Gratuit CVGratuit.fr</a>`,
+        recommendedAnchors: [keyword, `${tool.shortName} sur CVGratuit`, parsed.title],
+        embeddableCitationHtml: `<a href="${articleUrl}" title="${parsed.title}" rel="noopener">${keyword} — Guide & Outil Gratuit CVGratuit</a>`,
         distributionChannels: [
           {
             platform: 'LinkedIn Pulse & Post Carrière France',
@@ -882,6 +886,15 @@ app.get('/robots.txt', (_req, res) => {
     return res.status(200).sendFile(filePath);
   }
   return res.status(200).send(generateRobotsTxt());
+});
+
+app.get('/llms.txt', (_req, res) => {
+  const filePath = path.resolve(process.cwd(), 'public', 'llms.txt');
+  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  if (fs.existsSync(filePath)) {
+    return res.status(200).sendFile(filePath);
+  }
+  return res.status(200).send(generateLlmsTxt(INITIAL_BLOG_POSTS));
 });
 
 // Explicit endpoints for Google Search Console verification file

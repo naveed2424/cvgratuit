@@ -211,6 +211,20 @@ export const LandingPage: React.FC<Props> = ({
                 </div>
                 <span>{ui.hero.trustpilotText}</span>
               </div>
+
+              {/* Answer-First Direct Summary for Search & AI Extractors */}
+              <div className="geo-direct-answer bg-white/95 border border-amber-200/90 rounded-2xl p-4 sm:p-5 text-start shadow-xs space-y-1.5">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-slate-500">
+                  <span className="uppercase tracking-wider font-bold text-blue-700">{ui.sections.directAnswerLabel}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Naveed Afzal</span>
+                  <span aria-hidden="true">·</span>
+                  <time dateTime="2026-12-02">{ui.sections.lastUpdatedStamp}</time>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">
+                  {ui.sections.directAnswerText}
+                </p>
+              </div>
             </div>
 
             {/* Right Column: Live Localized Sample Resume Card */}
@@ -709,43 +723,102 @@ export const LandingPage: React.FC<Props> = ({
         </div>
       </section>
 
-      {/* 10. E-E-A-T Guide */}
+      {/* 10. E-E-A-T Q&A Guide + Verified HTML Comparison Table */}
       <section id="guide-eeat" className="py-20 bg-white border-t border-slate-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="border-l-4 border-blue-600 pl-4 mb-8">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-600">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-10">
+          <div className="border-b border-slate-200 pb-6 space-y-2">
+            <span className="text-xs font-bold uppercase tracking-widest text-blue-700 block">
               {ui.sections.eeatPill}
             </span>
-            <h2 className="text-2xl font-bold text-slate-900 mt-1">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight text-balance">
               {ui.sections.eeatTitle}
             </h2>
-            <p className="text-xs text-slate-500 mt-1">
-              {ui.sections.eeatSubtitle}
+            <p className="text-xs sm:text-sm text-slate-600">
+              <span>{ui.sections.eeatSubtitle}</span>
+              <span aria-hidden="true" className="mx-2 text-slate-400">·</span>
+              <time dateTime="2026-12-02" className="font-medium text-slate-700">
+                {ui.sections.lastUpdatedStamp}
+              </time>
             </p>
           </div>
 
-          <div className="space-y-6 text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2">
-              <h3 className="font-bold text-slate-900 text-sm">1. La structure universelle du CV en France</h3>
-              <p>
-                Un CV français efficace se décompose impérativement en 5 blocs stratégiques :
-                l'en-tête de contact (sans mention inutile d'état civil non professionnel), le titre précis du poste recherché, le résumé d'accroche (3 lignes percutantes), les expériences professionnelles (avec réalisations chiffrées), les formations et diplômes, et les compétences clés.
-              </p>
-            </div>
+          {/* Q&A Format Headings with Answer-First Lead Sentences */}
+          <div className="space-y-5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            {ui.sections.eeatQna.map((item, idx) => (
+              <article key={idx} className="bg-slate-50/70 p-5 sm:p-6 rounded-2xl border border-slate-200 space-y-2">
+                <h3 className="font-bold text-slate-900 text-base leading-snug">
+                  {item.question}
+                </h3>
+                <p className="text-slate-900 font-semibold">
+                  {item.directAnswer}
+                </p>
+                <p className="text-slate-600">
+                  {item.body}
+                </p>
+              </article>
+            ))}
+          </div>
 
-            <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2">
-              <h3 className="font-bold text-slate-900 text-sm">2. Faut-il mettre une photo en France ?</h3>
-              <p>
-                La législation française (Code du travail) interdit toute discrimination à l'embauche basée sur l'apparence physique. La photo n'est donc en aucun cas obligatoire. Cependant, dans les métiers de la vente, du luxe, de l'hôtellerie ou de la représentation commerciale, une photo professionnelle et sobre est couramment appréciée. Notre créateur vous permet d'activer ou masquer la photo en un clic.
-              </p>
+          {/* Verified Semantic HTML Comparison Table */}
+          <div className="space-y-3">
+            <h3 className="text-lg sm:text-xl font-extrabold text-slate-900">
+              {ui.sections.comparisonTitle}
+            </h3>
+            <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <caption className="px-5 py-3 text-left text-xs text-slate-500 bg-slate-50 border-b border-slate-200">
+                  {ui.sections.comparisonCaption}
+                </caption>
+                <thead className="bg-slate-900 text-white">
+                  <tr>
+                    {ui.sections.comparisonHeaders.map((header, hIdx) => (
+                      <th key={hIdx} scope="col" className="px-5 py-3.5 font-bold tracking-wide">
+                        {header}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {ui.sections.comparisonRows.map((row, rIdx) => (
+                    <tr key={rIdx} className={rIdx % 2 === 1 ? 'bg-slate-50/60' : 'bg-white'}>
+                      <th scope="row" className="px-5 py-3.5 font-semibold text-slate-900 align-top">
+                        {row[0]}
+                      </th>
+                      <td className="px-5 py-3.5 text-emerald-800 font-semibold tabular-nums align-top">
+                        {row[1]}
+                      </td>
+                      <td className="px-5 py-3.5 text-slate-600 tabular-nums align-top">
+                        {row[2]}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
+          </div>
 
-            <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2">
-              <h3 className="font-bold text-slate-900 text-sm">3. Comment passer le filtre des logiciels ATS ?</h3>
-              <p>
-                En 2026, plus de 80% des grandes entreprises filtrent les candidatures avec des systèmes ATS (Applicant Tracking Systems). Pour garantir un score de 95%+, évitez les images contenant du texte, privilégiez des intitulés de postes standards, mentionnez vos outils techniques clés et téléchargez impérativement votre CV au format PDF standard A4.
-              </p>
+          {/* Compact E-E-A-T Author & Verification Box */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl border border-slate-200 bg-slate-50">
+            <div className="flex items-center gap-3.5">
+              <div className="w-11 h-11 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold shrink-0">
+                NA
+              </div>
+              <div>
+                <p className="text-sm font-bold text-slate-900">{ui.sections.eeatVerifiedByLabel}</p>
+                <p className="text-xs text-slate-500">
+                  France Travail · APEC · Code du travail L1132-1 · CECRL A2–C2 ·{' '}
+                  <time dateTime="2026-12-02">{ui.sections.lastUpdatedStamp}</time>
+                </p>
+              </div>
             </div>
+            <button
+              type="button"
+              onClick={onOpenAbout}
+              className="text-xs font-bold text-blue-700 hover:underline inline-flex items-center gap-1 shrink-0 cursor-pointer"
+            >
+              <span>{ui.sections.founderMore}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
           </div>
         </div>
       </section>

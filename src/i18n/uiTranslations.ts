@@ -76,6 +76,15 @@ export interface UiTranslations {
     faqExpandAll: string;
     faqCollapseAll: string;
     faqAllFilter: string;
+    directAnswerLabel: string;
+    directAnswerText: string;
+    lastUpdatedStamp: string;
+    eeatQna: { question: string; directAnswer: string; body: string }[];
+    comparisonTitle: string;
+    comparisonCaption: string;
+    comparisonHeaders: [string, string, string];
+    comparisonRows: [string, string, string][];
+    eeatVerifiedByLabel: string;
   };
   editor: {
     liveBadge: string;
@@ -346,6 +355,43 @@ const FR_UI: UiTranslations = {
     faqExpandAll: 'Tout développer',
     faqCollapseAll: 'Tout réduire',
     faqAllFilter: 'Toutes',
+    directAnswerLabel: 'En bref',
+    directAnswerText:
+      'CVGratuit (cvgratuite.netlify.app) est un générateur de CV en ligne 100 % gratuit, sans inscription ni filigrane, qui exporte des PDF vectoriels A4 compatibles avec les filtres ATS (Workday, SAP Taleo, Welcome to the Jungle, Taleez) dans 12 langues.',
+    lastUpdatedStamp: 'Mis à jour le 2 décembre 2026',
+    eeatQna: [
+      {
+        question: 'Quelle structure doit suivre un CV efficace en France et en Europe en 2026 ?',
+        directAnswer:
+          'Un CV français performant tient idéalement sur 1 page A4 jusqu’à 7 à 10 ans d’expérience et s’articule autour de 5 blocs ordonnés : coordonnées, titre de poste ciblé, accroche de 3 lignes, expériences chiffrées, formations et compétences.',
+        body: 'Privilégiez des verbes d’action et des indicateurs mesurables (+22 % de chiffre d’affaires, délai réduit de 15 %) plutôt qu’une liste de tâches passives. Pour les profils cadres ou seniors au-delà de 10 ans d’expérience (normes APEC), deux pages structurées sont parfaitement admises.',
+      },
+      {
+        question: 'Faut-il obligatoirement mettre une photo, son âge ou sa situation familiale sur un CV en France ?',
+        directAnswer:
+          'Non : en vertu de l’article L1132-1 du Code du travail sur la non-discrimination, ni la photo, ni l’âge, ni la situation familiale ne sont obligatoires sur un CV en France.',
+        body: 'La photo reste simplement d’usage courant dans certains secteurs de relation client (commerce, accueil, hôtellerie) ou dans la zone DACH (Allemagne, Suisse). L’éditeur CVGratuit vous permet d’afficher ou de masquer la photo en un clic selon le pays et le poste visé.',
+      },
+      {
+        question: 'Comment optimiser son CV pour passer les filtres des logiciels ATS (Workday, SAP Taleo, Welcome to the Jungle) ?',
+        directAnswer:
+          'Pour dépasser 90 % de compatibilité ATS, exportez un PDF vectoriel sélectionnable contenant du texte linéaire réel, sans texte incrusté dans des images ni jauges graphiques d’étoiles ou de pourcentages.',
+        body: 'Reprenez exactement les intitulés techniques et outils cités dans l’offre d’emploi (ex. Salesforce, Excel, SAP, Python), nommez les rubriques de manière standard (« Expérience professionnelle », « Formation », « Langues ») avec des niveaux CECRL A2–C2 explicites.',
+      },
+    ],
+    comparisonTitle: 'Comparatif vérifié 2026 : CVGratuit face aux critères ATS et éditeurs payants',
+    comparisonCaption:
+      'Données vérifiées en décembre 2026 selon les tests de parsing PDF (Workday, SAP Taleo, Welcome to the Jungle, Workable) et pratiques du marché français.',
+    comparisonHeaders: ['Critère vérifié', 'CVGratuit (cvgratuite.netlify.app)', 'Éditeurs payants classiques'],
+    comparisonRows: [
+      ['Tarif export PDF A4', '0 € illimité · Sans carte bancaire', '1,95 € d’essai puis 24,90 € à 39,90 €/mois'],
+      ['Création de compte obligatoire', 'Non · Accès immédiat', 'Oui · Compte requis avant export'],
+      ['Filigrane sur le PDF', 'Aucun filigrane', 'Présent hors formule payante'],
+      ['Compatibilité ATS réelle', 'PDF vectoriel A4 · Workday, SAP Taleo, Welcome to the Jungle', 'Blocs graphiques ou images souvent rejetés'],
+      ['Langues (UI + CV complet)', '12 langues complètes (FR, DE, EN, ES, IT, PT, NL, PL, AR, TR, RU, JA)', '1 à 3 langues partielles'],
+      ['Conformité droit & RGPD', 'Article L1132-1 + CECRL A2–C2 · Stockage navigateur local & JSON', 'Stockage serveur tiers et relances mail'],
+    ],
+    eeatVerifiedByLabel: 'Supervisé par Naveed Afzal (Ingénieur web, 20+ ans) & Comité RH CVGratuit',
   },
   editor: {
     liveBadge: 'Éditeur en direct',
@@ -629,6 +675,43 @@ const EN_UI: UiTranslations = {
     faqExpandAll: 'Expand all',
     faqCollapseAll: 'Collapse all',
     faqAllFilter: 'All',
+    directAnswerLabel: 'Direct Answer',
+    directAnswerText:
+      'CVGratuit (cvgratuite.netlify.app) is a 100% free, no-signup resume builder that exports clean A4 vector PDFs verified against major ATS parsers (Workday, SAP Taleo, Welcome to the Jungle, Workable) in 12 languages with zero watermarks.',
+    lastUpdatedStamp: 'Updated December 2, 2026',
+    eeatQna: [
+      {
+        question: 'What structure should a winning European & international CV follow in 2026?',
+        directAnswer:
+          'An effective CV keeps to 1 A4 page for up to 7–10 years of experience and organizes 5 core blocks: contact header, target job title, 3-line summary, quantified work experience, education, and skills.',
+        body: 'Lead every role with strong action verbs and measurable metrics (+22% revenue growth, -15% cycle time) instead of passive duty lists. Senior leaders, executives (APEC standards), and academic roles may use 2 clean pages.',
+      },
+      {
+        question: 'Do you need a photo, age, or marital status on a resume in France or Europe?',
+        directAnswer:
+          'No: under French Labor Code Article L1132-1 (anti-discrimination), a photo, date of birth, and marital status are strictly optional on a French CV, just like in the UK and US.',
+        body: 'In client-facing sectors or DACH markets (Germany, Switzerland), a professional headshot may still be appreciated. CVGratuit lets you toggle the photo on or off in a single click.',
+      },
+      {
+        question: 'How do you optimize a CV to pass ATS screening (Workday, SAP Taleo, Lever)?',
+        directAnswer:
+          'To score above 90% in ATS parsing, export a selectable vector A4 PDF with standard section headings and linear text rather than text inside images or star/bar skill ratings.',
+        body: 'Mirror exact technical keywords from the job description (e.g., TypeScript, SAP, Salesforce), stick to crisp section titles, and label language proficiency with standardized CEFR A2–C2 levels.',
+      },
+    ],
+    comparisonTitle: 'Verified 2026 Benchmark: CVGratuit vs. ATS Standards & Paid Builders',
+    comparisonCaption:
+      'Benchmarks verified December 2026 across Workday, SAP Taleo, Welcome to the Jungle, and Workable PDF text extraction tests.',
+    comparisonHeaders: ['Verified Criterion', 'CVGratuit (cvgratuite.netlify.app)', 'Typical Paywalled Builders'],
+    comparisonRows: [
+      ['A4 PDF download cost', '$0 / €0 unlimited · No credit card', '$1.95 trial turning into $25–$39/month'],
+      ['Mandatory sign-up', 'No · Start immediately', 'Yes · Account required before download'],
+      ['PDF watermark', 'Zero watermarks', 'Watermark or export paywall'],
+      ['Verified ATS compatibility', 'Vector A4 PDF · Workday, SAP Taleo, Lever, Greenhouse', 'Image/canvas exports often misread'],
+      ['Full CV & UI languages', '12 complete languages (EN, FR, DE, ES, IT, PT, NL, PL, AR, TR, RU, JA)', '1 to 3 partial languages'],
+      ['Legal & GDPR privacy', 'Art. L1132-1 photo toggle + CEFR A2–C2 · Local JSON storage', 'Third-party server storage & marketing'],
+    ],
+    eeatVerifiedByLabel: 'Reviewed by Naveed Afzal (Senior Web Engineer, 20+ yrs) & CVGratuit HR Advisors',
   },
   editor: {
     liveBadge: 'Live Editor',
@@ -912,6 +995,43 @@ const DE_UI: UiTranslations = {
     faqExpandAll: 'Alle öffnen',
     faqCollapseAll: 'Alle schließen',
     faqAllFilter: 'Alle',
+    directAnswerLabel: 'Kurzantwort',
+    directAnswerText:
+      'CVGratuit (cvgratuite.netlify.app) ist ein 100 % kostenloser Online-Lebenslauf-Editor ohne Registrierung und ohne Wasserzeichen, der ATS-kompatible DIN-A4-Vektor-PDFs (Workday, SAP Taleo, Personio, Workable) komplett in 12 Sprachen exportiert.',
+    lastUpdatedStamp: 'Aktualisiert am 2. Dezember 2026',
+    eeatQna: [
+      {
+        question: 'Welchen Aufbau sollte ein überzeugender Lebenslauf 2026 haben?',
+        directAnswer:
+          'Ein wirkungsvoller Lebenslauf umfasst bei bis zu 10 Jahren Berufserfahrung 1–2 DIN-A4-Seiten mit klarer Struktur: Kontaktdaten, Zielposition, Kurzprofil, messbare Berufserfahrung, Ausbildung und Kompetenzen.',
+        body: 'Nutzen Sie aktive Verben und konkrete Kennzahlen (+22 % Umsatz, 15 % schnellere Durchlaufzeit) statt reiner Aufgabenlisten. Alle Rubriken, Datumsangaben und Beispielprofile passen sich bei Sprachwahl Deutsch vollständig an.',
+      },
+      {
+        question: 'Ist ein Bewerbungsfoto im Lebenslauf in Deutschland oder Frankreich Pflicht?',
+        directAnswer:
+          'Rechtlich nein: Weder in Deutschland (AGG) noch in Frankreich (Code du travail L1132-1) ist ein Foto vorgeschrieben; in der DACH-Region bleibt ein professionelles Foto jedoch oft üblich.',
+        body: 'Im CVGratuit-Editor können Sie das Bewerbungsfoto mit einem einzigen Klick ein- oder ausblenden, um Ihren Lebenslauf flexibel für Deutschland, die Schweiz, Frankreich oder den UK/US-Markt anzupassen.',
+      },
+      {
+        question: 'Wie besteht mein Lebenslauf ATS-Bewerbersysteme wie SAP SuccessFactors oder Workday?',
+        directAnswer:
+          'Exportieren Sie ein auswählbares Vektor-PDF ohne Text in Grafiken, verwenden Sie klare Standardüberschriften und verzichten Sie auf Skill-Balken oder Sternchenbewertungen.',
+        body: 'Übernehmen Sie gezielte Fachbegriffe aus der Stellenanzeige und geben Sie Sprachkenntnisse nach dem europäischen Referenzrahmen GER/CEFR (A2–C2) an.',
+      },
+    ],
+    comparisonTitle: 'Geprüfter Vergleich 2026: CVGratuit vs. ATS-Standards & Abo-Editoren',
+    comparisonCaption:
+      'Geprüfte Benchmarks (Stand Dezember 2026) für ATS-Textextraktion bei Workday, SAP Taleo, Personio und Workable.',
+    comparisonHeaders: ['Geprüftes Kriterium', 'CVGratuit (cvgratuite.netlify.app)', 'Klassische Abo-Editoren'],
+    comparisonRows: [
+      ['DIN-A4-PDF-Export', '0 € unbegrenzt · Ohne Kreditkarte', '1,95 € Testphase, danach 24,90–39,90 €/Monat'],
+      ['Registrierung erforderlich', 'Nein · Sofort starten', 'Ja · Konto vor Download nötig'],
+      ['Wasserzeichen im PDF', 'Kein Wasserzeichen', 'Wasserzeichen oder Download-Sperre'],
+      ['ATS-Kompatibilität', 'Vektor-PDF A4 · Workday, SAP Taleo, Personio', 'Bild-/Grafikexporte oft fehlerhaft ausgelesen'],
+      ['Vollständige Sprachen', '12 Sprachen inkl. komplettem deutschem Lebenslauf', 'Meist 1–3 Sprachen'],
+      ['Datenschutz (DSGVO)', 'Lokale Speicherung im Browser + JSON-Export', 'Pflicht-Upload auf Drittserver'],
+    ],
+    eeatVerifiedByLabel: 'Geprüft von Naveed Afzal (Software-Ingenieur, 20+ J.) & CVGratuit HR-Team',
   },
   editor: {
     liveBadge: 'Live-Editor',

@@ -164,7 +164,7 @@ export const AboutPage: React.FC<Props> = ({ onBackToHome, onStartCreating }) =>
             <p>
               Pour <strong>Naveed Afzal</strong>, cette pratique pénalise injustement les personnes en recherche active ou en reconversion professionnelle. Fort de plus de <strong>20 ans d'expérience dans l'ingénierie web, le référencement naturel et les solutions logicielles</strong>, il a programmé CVGratuit avec une règle stricte :
             </p>
-            <div className="p-4 bg-blue-50/70 border-l-4 border-blue-600 rounded-r-xl text-slate-900 font-semibold text-sm">
+            <div className="p-5 bg-blue-50/70 border border-blue-200 rounded-xl text-slate-900 font-semibold text-sm">
               « Chaque candidat a le droit d'accéder gratuitement à des outils professionnels pour construire son avenir, sans frais cachés, sans filigrane et sans aucune barrière financière. »
             </div>
             <p>
@@ -267,7 +267,7 @@ export const AboutPage: React.FC<Props> = ({ onBackToHome, onStartCreating }) =>
 
       {/* Footer */}
       <footer className="bg-slate-950 text-slate-400 py-8 text-xs border-t border-slate-800 text-center mt-auto">
-        <p>© 2026 CVGratuit.fr – Développé par Naveed Afzal pour soutenir l'emploi en France et dans la Francophonie.</p>
+        <p>© 2026 CVGratuit (cvgratuite.netlify.app) – Développé par Naveed Afzal pour soutenir l'emploi en France, en Europe et dans la Francophonie.</p>
       </footer>
     </div>
   );
