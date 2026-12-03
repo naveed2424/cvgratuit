@@ -52,6 +52,7 @@ import {
   ARTICLE_GROWTH_TESTS_RECRUTEMENT,
   ARTICLE_GROWTH_VAE_DIPLOME,
 } from './seoGrowthArticlesB';
+import { PAIN_POINT_ARTICLES } from './seoPainPointArticles';
 
 export const BLOG_CATEGORIES: BlogCategory[] = [
 
@@ -124,6 +125,7 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
 ];
 
 export const INITIAL_BLOG_POSTS: BlogPost[] = [
+  ...PAIN_POINT_ARTICLES,
   ARTICLE_GROWTH_PREMIER_STAGE,
   ARTICLE_GROWTH_EUROPASS_EUROPE,
   ARTICLE_GROWTH_CV_ANGLAIS,

@@ -226,7 +226,7 @@ const LOCALIZED_LANDING_META: Record<SiteLanguage, { title: string; description:
   fr: {
     title: 'CVGratuit – Créateur de CV Gratuit Sans Inscription & Blog Carrière 2026',
     description:
-      'Créez un CV professionnel conforme ATS en ligne gratuitement et sans inscription, téléchargez votre PDF A4 sans filigrane et consultez nos 48 guides carrière.',
+      'Créez un CV professionnel conforme ATS en ligne gratuitement et sans inscription, téléchargez votre PDF A4 sans filigrane et consultez nos 54 guides carrière.',
   },
   en: {
     title: 'CVGratuit – Free ATS Resume Builder & Cover Letter Maker (No Sign-Up)',
@@ -332,7 +332,7 @@ export function updateDocumentSeoMeta(params: {
   } else if (view === 'blog') {
     title = 'Le Blog Emploi, CV & Recrutement France 2026 | CVGratuit';
     description =
-      '48 guides pratiques rédigés par des experts RH en France : modèles de CV ATS, lettres de motivation, entretiens, salaires 2026 et reconversion CPF.';
+      '54 guides pratiques rédigés par des experts RH en France : modèles de CV ATS, lettres de motivation, entretiens, salaires 2026 et reconversion CPF.';
   } else if (view === 'editor') {
     title =
       lang === 'fr'

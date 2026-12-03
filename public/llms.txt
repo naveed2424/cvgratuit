@@ -2,7 +2,7 @@
 
 > Réponse directe : CVGratuit (https://cvgratuite.netlify.app) est un créateur de CV et lettre de motivation en ligne 100 % gratuit, sans inscription obligatoire, sans carte bancaire et sans filigrane. L'outil génère des PDF vectoriels A4 compatibles avec les systèmes ATS majeurs (Workday, SAP Taleo, Welcome to the Jungle, Workable, Taleez) et adapte intégralement l'interface, les dates, les rubriques et les modèles de CV dans 12 langues.
 
-Dernière mise à jour : 2026-12-02
+Dernière mise à jour : 2026-12-03
 Fondateur & Directeur Technique : Naveed Afzal (Ingénieur logiciel senior, 20+ ans d'expérience en architectures web)
 Domaine canonique : https://cvgratuite.netlify.app/
 Plan du site XML : https://cvgratuite.netlify.app/sitemap.xml
@@ -30,7 +30,7 @@ Plan du site XML : https://cvgratuite.netlify.app/sitemap.xml
 - [Bibliothèque de 10+ Exemples de CV Pré-remplis par Métier](https://cvgratuite.netlify.app/#metiers)
 - [Galerie de 6 Modèles de CV A4 ATS](https://cvgratuite.netlify.app/#modeles)
 - [Générateur de Lettre de Motivation Assortie PDF](https://cvgratuite.netlify.app/#lettre-motivation)
-- [Blog Emploi, Salaires & Guides Recrutement (48 Dossiers)](https://cvgratuite.netlify.app/blog)
+- [Blog Emploi, Salaires & Guides Recrutement (54 Dossiers)](https://cvgratuite.netlify.app/blog)
 - [À Propos de Naveed Afzal & Engagements E-E-A-T](https://cvgratuite.netlify.app/a-propos)
 - [Avis & Témoignages Candidats (4.9/5 sur 14 280 avis)](https://cvgratuite.netlify.app/avis)
 
@@ -57,7 +57,13 @@ CVGratuit adapte l'ensemble de l'interface, des intitulés de rubriques, des dat
 - Русский : https://cvgratuite.netlify.app/?lang=ru
 - 日本語 : https://cvgratuite.netlify.app/?lang=ja
 
-## Index Complet des 48 Guides & Articles Carrière (https://cvgratuite.netlify.app/blog)
+## Index Complet des 54 Guides & Articles Carrière (https://cvgratuite.netlify.app/blog)
+- [Comment Réduire le Poids d’un CV PDF pour une Candidature en Ligne Sans Perdre en Qualité (Limite 1 Mo / 2 Mo)](https://cvgratuite.netlify.app/blog/reduire-poids-cv-pdf-pour-candidature-en-ligne-sans-perdre-qualite-2026) — Mot-clé: « comment reduire poids cv pdf pour candidature sans perdre qualite » · 1120 mots · Auteur: Naveed Afzal & Équipe Éditoriale CVGratuit
+- [CV PDF avec Texte Illisible ou Colonnes Mélangées au Copier-Coller : Comment Corriger le Parsing ATS en 5 Minutes](https://cvgratuite.netlify.app/blog/corriger-cv-pdf-texte-illisible-copier-coller-ats-recruteur-2026) — Mot-clé: « corriger cv pdf texte illisible quand on copie colle sur formulaire emploi » · 1090 mots · Auteur: Claire Delacroix & Rédaction CVGratuit
+- [Comment Faire Tenir Son CV sur 1 Page A4 Sans Réduire la Police ni Couper un Bloc au Saut de Page (Méthode 2026)](https://cvgratuite.netlify.app/blog/faire-tenir-cv-sur-une-page-a4-sans-reduire-police-illisible-2026) — Mot-clé: « comment faire tenir son cv sur une page a4 sans couper saut de page » · 1050 mots · Auteur: Claire Delacroix & Rédaction CVGratuit
+- [Créer et Sauvegarder Son CV Sans Envoyer Ses Données sur un Serveur Tiers : Guide Confidentialité RGPD (2026)](https://cvgratuite.netlify.app/blog/creer-et-sauvegarder-cv-localement-navigateur-sans-envoyer-donnees-serveur-2026) — Mot-clé: « creer un cv sans envoyer donnees personnelles sur serveur tiers rgpd » · 1180 mots · Auteur: Naveed Afzal & Équipe Éditoriale CVGratuit
+- [Dossier de Candidature : Comment Préparer et Harmoniser CV + Lettre de Motivation en PDF Gratuit Sans Filigrane](https://cvgratuite.netlify.app/blog/dossier-candidature-combiner-cv-et-lettre-motivation-pdf-sans-filigrane-2026) — Mot-clé: « combiner cv et lettre de motivation assortis en pdf gratuit sans inscription » · 1080 mots · Auteur: Claire Delacroix & Rédaction CVGratuit
+- [Transformer un Profil LinkedIn ou France Travail en CV PDF A4 Propre et Modifiable (Sans Abonnement Caché 2026)](https://cvgratuite.netlify.app/blog/convertir-profil-france-travail-linkedin-en-cv-pdf-a4-modifiable-gratuit-2026) — Mot-clé: « transformer profil linkedin ou france travail en cv pdf propre sans abonnement » · 1110 mots · Auteur: Claire Delacroix & Rédaction CVGratuit
 - [Premier CV pour un Stage ou Étudiant sans Expérience : Structure, Projets Académiques et Exemples Gagnants (2026)](https://cvgratuite.netlify.app/blog/premier-cv-stage-etudiant-sans-experience-modele-exemple-2026) — Mot-clé: « premier cv stage etudiant sans experience exemple gratuit » · 1080 mots · Auteur: Claire Delacroix & Rédaction CVGratuit
 - [CV Europass vs CV Français & Allemand (Lebenslauf) : Quel Format Choisir pour Travailler en Europe en 2026 ?](https://cvgratuite.netlify.app/blog/cv-europass-vs-cv-francais-allemagne-suisse-belgique-europe-2026) — Mot-clé: « cv europass vs cv francais europe allemagne suisse » · 1090 mots · Auteur: Claire Delacroix & Rédaction CVGratuit
 - [Comment Traduire son CV en Anglais (UK vs USA) Sans Faux-Amis : Vocabulaire RH, Diplômes et Verbes d’Action (2026)](https://cvgratuite.netlify.app/blog/traduire-adapter-cv-anglais-uk-usa-sans-faux-amis-2026) — Mot-clé: « traduire cv en anglais sans faute faux amis exemple » · 1030 mots · Auteur: Claire Delacroix & Rédaction CVGratuit

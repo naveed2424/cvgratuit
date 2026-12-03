@@ -107,7 +107,7 @@ export const DailySchedulerDashboard: React.FC<Props> = ({
     a.download = 'sitemap.xml';
     a.click();
     URL.revokeObjectURL(url);
-    setDownloadSuccess('Sitemap XML (routes + 12 langues + 48 articles) régénéré et exporté !');
+    setDownloadSuccess(`Sitemap XML (routes + 12 langues + ${posts.length} articles) régénéré et exporté !`);
     setTimeout(() => setDownloadSuccess(null), 3000);
   };
 
