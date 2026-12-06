@@ -53,6 +53,10 @@ import {
   ARTICLE_GROWTH_VAE_DIPLOME,
 } from './seoGrowthArticlesB';
 import { PAIN_POINT_ARTICLES } from './seoPainPointArticles';
+import { TOOL_LONGTAIL_BATCH_A } from './seoToolLongTailBatchA';
+import { TOOL_LONGTAIL_BATCH_B } from './seoToolLongTailBatchB';
+import { WORKFLOW_LONGTAIL_BATCH_C } from './seoLongTailWorkflowBatchC';
+import { WORKFLOW_LONGTAIL_BATCH_D } from './seoLongTailWorkflowBatchD';
 
 export const BLOG_CATEGORIES: BlogCategory[] = [
 
@@ -125,6 +129,10 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
 ];
 
 export const INITIAL_BLOG_POSTS: BlogPost[] = [
+  ...WORKFLOW_LONGTAIL_BATCH_C,
+  ...WORKFLOW_LONGTAIL_BATCH_D,
+  ...TOOL_LONGTAIL_BATCH_A,
+  ...TOOL_LONGTAIL_BATCH_B,
   ...PAIN_POINT_ARTICLES,
   ARTICLE_GROWTH_PREMIER_STAGE,
   ARTICLE_GROWTH_EUROPASS_EUROPE,
